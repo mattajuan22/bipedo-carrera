@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# Salidas pesadas de entrenamiento y simulación
+runs/
+logs/
+checkpoints/
+*.mp4
+# Exportaciones generadas por el CAD (se regeneran desde el código)
+cad/export/

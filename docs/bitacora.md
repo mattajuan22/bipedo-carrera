@@ -1,0 +1,26 @@
+# Bitácora de decisiones y retos
+
+La más reciente primero. "Hipótesis" significa que se confirma o descarta con simulación o pruebas.
+
+| Fecha | Decisión o hito | Razón |
+| --- | --- | --- |
+| 2026-12-18 | Repositorio creado con investigación, reglamento y estructura | Danna creó el repositorio y lo conectó |
+| 2026-12-17 | Antes de fijar la arquitectura se comparan 3 candidatos en simulación: R1 clásico reforzado, R2 tipo ave, R3 con patas de apoyo | Danna pidió explorar soluciones a fondo antes de delimitar componentes |
+| 2026-12-17 | Investigación en 4 frentes: bípedos similares, levantarse y caídas, terreno y pies, actuadores y estructura | Ver `docs/investigacion/` |
+| 2026-12-17 | Presupuesto: ~1.000 USD (TRM 3.507 COP) con IVA del 19 % sobre casi todo lo importado | TRM real y Oficio DIAN 0407 de 2026 |
+| 2026-12-17 | Entrenamiento en el Lenovo Legion de Danna, Google Colab de respaldo | El consumo eléctrico es de pocos miles de pesos por sesión larga |
+| 2026-12-17 | Ladrillo estándar: 20–25 × 10–12 cm, juntas de 5–15 mm, desniveles hasta 10 mm | No hay pista física todavía |
+| 2026-12-17 | Levantarse se resuelve en simulación antes de diseñar piezas | Es lo que más condiciona rangos articulares, largo de brazos y torque |
+| 2026-12-17 | Toda caída de lado se convierte en boca abajo o boca arriba antes de levantarse | Dos rutinas bien afinadas son más fiables que cinco |
+| 2026-12-17 | Hipótesis: marcha por aprendizaje por refuerzo en MuJoCo, con marcha clásica de respaldo | El adoquín es difícil de modelar a mano |
+| 2026-12-17 | Hipótesis: servos de bus serial tipo STS3215 | Encoder y realimentación por 17–22 USD |
+| 2026-12-17 | Teleoperado con mando Bluetooth | Danna lo prefiere; elimina seguir el carril |
+| 2026-12-17 | Carrera v0.1 de 50 m en plano; 100 m y pendiente después | Demostrar primero, endurecer luego |
+| 2026-12-17 | Estabilidad antes que velocidad | Pedido de Danna: si no se cae, no pierde tiempo levantándose |
+
+## Retos abiertos
+
+- Levantarse desde cualquier posición con servos baratos (la rodilla es el punto crítico).
+- Caminar sobre juntas y desniveles sin que el pie se trabe o pivote.
+- Sobrevivir a decenas de caídas sin romper engranajes.
+- Que lo aprendido en simulación funcione en el robot real.

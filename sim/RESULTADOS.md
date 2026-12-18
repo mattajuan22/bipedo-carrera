@@ -49,8 +49,12 @@ Hallazgos:
 - **El cuello de botella es geométrico:** desde la mesa, el robot solo queda en equilibrio sobre los pies cuando el torso
   baja a menos de ~30° de inclinación, pero con brazos de 17 cm las manos dejan de tocar el suelo hacia los 60°.
   Hay que cruzar esa brecha de forma dinámica (impulso) o con brazos más largos.
-- Estudio en curso (`estudio_brazo.py`): brazo de 17 cm frente a 24 cm. Con 17 cm el optimizador no encontró
-  ninguna rutina exitosa (0 de 30); con 24 cm avanza mucho más lejos. Pendiente el resultado final.
+- Estudio de largo de brazo (`estudio_brazo.py`), 17 cm frente a 24 cm: **0 de 30 éxitos en ambos casos.**
+  Con 24 cm el optimizador llegó más lejos, pero con movimientos violentos que aprovechan que el modelo no tiene
+  colisiones internas (piernas atravesando el cuerpo) y con la rodilla en su par de bloqueo (2,9 N·m). No es una
+  rutina válida (`resultados/R1_boca_abajo_brazo_largo.png`).
+- Conclusión de esta ronda: optimizar poses clave a ciegas no basta. Siguiente ronda: activar colisiones internas,
+  diseñar la rutina por etapas con posturas intermedias estables (como la "mesa") y probar refuerzos de rodilla.
 
 ## Limitaciones de esta ronda
 

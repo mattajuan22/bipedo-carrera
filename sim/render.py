@@ -15,7 +15,7 @@ class Camara:
         self.cuadros = []
 
     def foto(self, texto=""):
-        self.cam.lookat[:] = self.r.d.subtree_com[1] * np.array([1, 1, 0]) + np.array([0, 0, 0.12])
+        self.cam.lookat[:] = self.r.d.subtree_com[1] * np.array([1, 1, 0]) + np.array([0, 0, 0.16])
         self.ren.update_scene(self.r.d, self.cam)
         im = Image.fromarray(self.ren.render())
         if texto:

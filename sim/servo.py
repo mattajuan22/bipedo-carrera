@@ -30,6 +30,8 @@ class Robot:
 
     def __init__(self, xml: str, specs: dict | None = None, defecto: ServoSpec = STS3215):
         self.m = mujoco.MjModel.from_xml_string(xml)
+        import modelos
+        modelos.asignar_choques(self.m, internos="choques_internos=False" not in xml)
         self.d = mujoco.MjData(self.m)
         self.nombres = [self.m.joint(i).name for i in range(1, self.m.njnt)]
         self.qadr = np.array([self.m.jnt_qposadr[i] for i in range(1, self.m.njnt)])

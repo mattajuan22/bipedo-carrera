@@ -44,6 +44,8 @@ class Params:
     masa_pie: float = 0.04
     masa_brazo: float = 0.02
     friccion_suelo: float = 0.8
+    choques_internos: bool = True
+    cadera_max: float = 120.0     # flexión máxima de cadera (grados)
     suelo: str = "plano"          # "plano" o "adoquin"
     hfield_archivo: str = ""
     hfield_tam: tuple = (1.0, 1.0, 0.02, 0.01)
@@ -93,7 +95,7 @@ def _pierna(p: Params, lado):
     n = lado
     ave = p.candidato == "R2"
     # Rangos (grados)
-    r_cad_pitch = (-40, 120) if not ave else (-120, 60)
+    r_cad_pitch = (-40, p.cadera_max) if not ave else (-p.cadera_max, 60)
     r_rod = (0, 150)
     eje_rod = (0, 1, 0) if not ave else (0, -1, 0)
     tobillo_roll = p.dof_pierna == 6
@@ -246,11 +248,35 @@ def generar(p: Params) -> str:
     <exclude body1="torso" body2="cadera_yaw_izq"/><exclude body1="torso" body2="cadera_yaw_der"/>
     <exclude body1="torso" body2="cadera_roll_izq"/><exclude body1="torso" body2="cadera_roll_der"/>
     <exclude body1="torso" body2="muslo_izq"/><exclude body1="torso" body2="muslo_der"/>
+    {"".join(f'<exclude body1="torso" body2="{b}"/>' for b in ("hombro_izq", "hombro_der", "palanca_del", "palanca_tras") if p.candidato != "R3" or b.startswith("palanca")) if p.candidato == "R3" else '<exclude body1="torso" body2="hombro_izq"/><exclude body1="torso" body2="hombro_der"/>'}
   </contact>
 </mujoco>"""
 
 
 CANDIDATOS = ("R1", "R2", "R3")
+
+_GRUPOS = (("cadera", "muslo", "tibia", "tobillo", "pie"), ("hombro", "brazo", "antebrazo"))
+
+
+def asignar_choques(m, internos=True):
+    """Grupos de colisión: suelo=1, torso=2, pierna izq=4, pierna der=8, brazo izq=16, brazo der=32.
+    Cada parte choca con el suelo y, si internos=True, con las demás partes (no consigo misma)."""
+    import mujoco
+    todos = 2 | 4 | 8 | 16 | 32
+    for g in range(m.ngeom):
+        if m.geom_contype[g] == 0 and m.geom_conaffinity[g] == 0:
+            continue
+        b = m.geom_bodyid[g]
+        if b == 0:
+            m.geom_contype[g], m.geom_conaffinity[g] = 1, todos
+            continue
+        nombre = m.body(b).name
+        grupo = 2
+        for i, pref in enumerate(_GRUPOS):
+            if nombre.startswith(pref):
+                grupo = (4 if nombre.endswith("izq") else 8) if i == 0 else (16 if nombre.endswith("izq") else 32)
+        m.geom_contype[g] = grupo
+        m.geom_conaffinity[g] = 1 | ((todos & ~grupo) if internos else 0)
 
 if __name__ == "__main__":
     import mujoco

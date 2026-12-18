@@ -4,6 +4,10 @@ La más reciente primero. "Hipótesis" significa que se confirma o descarta con 
 
 | Fecha | Decisión o hito | Razón |
 | --- | --- | --- |
+| 2026-12-18 | R1 se levanta en simulación: 40/40 en plano y 34/40 en adoquín, desde caídas reales, con hasta 3 intentos | Ruta mesa → V invertida → desplegar; boca arriba rueda a boca abajo |
+| 2026-12-18 | Requisito de diseño: flexión de cadera de 140° | Con 120° el éxito boca abajo cae de 25/30 a 11/30 |
+| 2026-12-18 | R3 (sin brazos) descartado | Queda de lado en el 45 % de las caídas; Danna coincidió en que sin brazos es más difícil |
+| 2026-12-18 | El torso redondeado no evita caer de lado; lo deciden los brazos recogidos | Prueba de 2.400 caídas |
 | 2026-12-18 | Repositorio creado con investigación, reglamento y estructura | Danna creó el repositorio y lo conectó |
 | 2026-12-17 | Antes de fijar la arquitectura se comparan 3 candidatos en simulación: R1 clásico reforzado, R2 tipo ave, R3 con patas de apoyo | Danna pidió explorar soluciones a fondo antes de delimitar componentes |
 | 2026-12-17 | Investigación en 4 frentes: bípedos similares, levantarse y caídas, terreno y pies, actuadores y estructura | Ver `docs/investigacion/` |

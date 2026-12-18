@@ -61,3 +61,53 @@ Hallazgos:
 - Fricción, holgura y armadura de los servos son supuestos; se reemplazan con el banco de pruebas.
 - Sin colisiones internas: el robot puede atravesarse a sí mismo (optimista al levantarse).
 - Las masas no vienen de un CAD.
+
+# Segunda ronda (18 dic 2026): R1 se levanta
+
+Cambios al modelo: **choques internos activos** (brazos, piernas y torso ya no se atraviesan) y flexión de cadera
+como parámetro de diseño. R3 quedó descartado por la prueba de caídas (45 % de caídas de lado sin brazos).
+
+## Rutinas que funcionan (`rutinas.py`)
+
+| Rutina | Idea | Plano | Adoquín |
+| --- | --- | --- | --- |
+| Boca abajo (cadera hasta 120°) | flexión de brazos → mesa → V invertida → desplegar | 11/30 | 6/30 |
+| Boca abajo (cadera hasta 140°) | igual | 25/30 | 15/30 |
+| Boca abajo afinada (cadera 140°) | igual, ajustada con CMA-ES en plano y adoquín (`afinar.py`) | **30/30** | **21/30** |
+| Boca arriba → rodar → boca abajo | brazo izquierdo empuja hacia atrás, pierna izquierda cruza, brazo derecho sobre la cabeza | **30/30** | 15/30 |
+| De lado → boca abajo | el brazo de arriba va hacia atrás y el robot cae de pecho | 3/3 por lado | — |
+
+La clave fue la postura **"V invertida"** sugerida por el informe 05: cadera a ~135°, piernas casi rectas y pies planos.
+En esa postura el centro de masa ya está sobre los pies y las manos se pueden soltar del suelo.
+Con 120° de cadera no se alcanza: **la flexión de cadera de 140° pasa a ser un requisito del CAD.**
+
+Imágenes: `resultados/R1_boca_abajo_exito.png` y `resultados/R1_boca_arriba_exito.png`.
+
+## Prueba de extremo a extremo (`supervisor.py`)
+
+Empujón desde de pie en dirección aleatoria → reflejo de caída → la IMU clasifica la postura → rutina →
+de pie. Hasta 3 intentos.
+
+| Suelo | Éxito | Al primer intento | Tiempo mediano |
+| --- | --- | --- | --- |
+| Plano | **40/40** | 40 | 10,1 s |
+| Adoquín | **34/40** (85 %) | 23 | 10,1 s |
+
+En adoquín, las fallas vienen de boca arriba (20/24) y de lado (6/8). Boca abajo: 8/8.
+
+## Par en la rodilla
+
+- En plano, el pico de rodilla al levantarse es ~0,8–0,9 N·m: **por debajo del nominal del STS3215 (0,98)**.
+- En adoquín la mediana es ~0,9–1,0 N·m, con picos de hasta 1,8 N·m cuando un pie cae en una junta.
+  El servo lo aguanta (bloqueo 2,94), pero confirma que conviene reforzar la rodilla.
+
+## R2 (rodilla de ave)
+
+No puede usar esta ruta: su cadera solo flexiona hasta ~60° hacia adelante, y la V invertida pide ~135°.
+Necesitaría una ruta propia (sentarse sobre las canillas). Queda pendiente; por ahora R1 es el candidato principal.
+
+## Pendiente
+
+- Subir el éxito en adoquín del 85 % al 90 % o más: afinar rodar y de lado sobre adoquín, y usar la IMU para corregir en vivo.
+- Bajar el tiempo de ~10 s.
+- Validar con los parámetros reales del servo (banco de pruebas) y masas del CAD.

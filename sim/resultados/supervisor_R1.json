@@ -1,0 +1,22 @@
+{
+ "plano": {
+  "exito": "40/40",
+  "al_primer_intento": 40,
+  "tiempo_mediano_s": 10.1,
+  "por_postura": {
+   "boca arriba": "29/29",
+   "de lado": "7/7",
+   "boca abajo": "4/4"
+  }
+ },
+ "adoquin": {
+  "exito": "34/40",
+  "al_primer_intento": 23,
+  "tiempo_mediano_s": 10.1,
+  "por_postura": {
+   "boca abajo": "8/8",
+   "boca arriba": "20/24",
+   "de lado": "6/8"
+  }
+ }
+}

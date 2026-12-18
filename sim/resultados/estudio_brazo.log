@@ -1,0 +1,6 @@
+/usr/local/lib/python3.13/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+  R1 boca abajo intento 0: costo 1.14
+  R1 boca abajo intento 1: costo 1.03
+0.16999999999999998 1.0340056382302987 {"plano": {"exito_pct": 0.0, "pico_rodilla_Nm": 1.0213577699660932, "pico_frac_bloqueo": 0.6659211457284856, "exceso_Nms": 0.11130440196579025, "tiempo_s": 3.431621121422503}, "adoquin": {"exito_pct": 0.0, "pico_rodilla_Nm": 1.0542232251123183, "pico_frac_bloqueo": 0.7767809476321106, "exceso_Nms": 0.2272219745131815, "tiempo_s": 3.431621121422503}}
+  R1 boca abajo intento 0: costo 0.24

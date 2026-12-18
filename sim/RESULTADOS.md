@@ -56,6 +56,13 @@ Hallazgos:
 - Conclusión de esta ronda: optimizar poses clave a ciegas no basta. Siguiente ronda: activar colisiones internas,
   diseñar la rutina por etapas con posturas intermedias estables (como la "mesa") y probar refuerzos de rodilla.
 
+### Chequeo estático del "puente" (investigación 05)
+
+`puente_estatico.py` busca posturas con pies planos y manos en el suelo donde el centro de masa ya esté sobre los pies.
+Con cadera a 120° y brazos de 17 cm (R1 actual) no hay ninguna; con cadera a 130–140° o brazos de 20 cm sí.
+`camino_puente.py` muestra que desde esa "V invertida" se puede desplegar hasta de pie con rodilla ≤ 0,4 N·m y cadera ≤ 0,8 N·m (estático).
+Detalle y bibliografía en `docs/investigacion/05-como-se-levantan-los-robots.md`.
+
 ## Limitaciones de esta ronda
 
 - Fricción, holgura y armadura de los servos son supuestos; se reemplazan con el banco de pruebas.

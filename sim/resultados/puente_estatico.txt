@@ -1,0 +1,65 @@
+('R1', 120, 0.085, 0.085) posturas con manos en el suelo: 1644
+  con CoM dentro del pie (margen>5mm): 0
+  margen -0.037 fi 65 cad 120 rod 140 tob -85 hombro 40 codo 20 | CoM-punta 0.037 mano-punta 0.089 | rodilla 0.00 Nm
+  margen -0.037 fi 65 cad 120 rod 140 tob -85 hombro 40 codo 40 | CoM-punta 0.037 mano-punta 0.118 | rodilla 0.01 Nm
+  margen -0.038 fi 65 cad 120 rod 140 tob -85 hombro 50 codo 0 | CoM-punta 0.038 mano-punta 0.088 | rodilla 0.01 Nm
+('R1', 120, 0.1, 0.1) posturas con manos en el suelo: 2460
+  con CoM dentro del pie (margen>5mm): 28
+  margen 0.048 fi 90 cad 120 rod 0 tob 30 hombro 100 codo 20 | CoM-punta -0.048 mano-punta 0.099 | rodilla 0.60 Nm
+  margen 0.046 fi 90 cad 120 rod 0 tob 30 hombro 90 codo 20 | CoM-punta -0.050 mano-punta 0.066 | rodilla 0.58 Nm
+  margen 0.046 fi 90 cad 120 rod 0 tob 30 hombro 110 codo 0 | CoM-punta -0.046 mano-punta 0.099 | rodilla 0.62 Nm
+('R1', 120, 0.11, 0.11) posturas con manos en el suelo: 3225
+  con CoM dentro del pie (margen>5mm): 110
+  margen 0.048 fi 85 cad 120 rod 10 tob 25 hombro 90 codo 20 | CoM-punta -0.048 mano-punta 0.087 | rodilla 0.53 Nm
+  margen 0.047 fi 80 cad 120 rod 20 tob 20 hombro 90 codo 0 | CoM-punta -0.047 mano-punta 0.068 | rodilla 0.46 Nm
+  margen 0.047 fi 90 cad 120 rod 0 tob 30 hombro 90 codo 40 | CoM-punta -0.049 mano-punta 0.103 | rodilla 0.59 Nm
+('R1', 130, 0.085, 0.085) posturas con manos en el suelo: 1866
+  con CoM dentro del pie (margen>5mm): 8
+  margen 0.025 fi 90 cad 130 rod 0 tob 40 hombro 100 codo 0 | CoM-punta -0.071 mano-punta 0.033 | rodilla 0.52 Nm
+  margen 0.024 fi 90 cad 130 rod 0 tob 40 hombro 90 codo 20 | CoM-punta -0.072 mano-punta 0.033 | rodilla 0.51 Nm
+  margen 0.023 fi 90 cad 130 rod 0 tob 40 hombro 90 codo 0 | CoM-punta -0.073 mano-punta 0.003 | rodilla 0.50 Nm
+('R1', 130, 0.1, 0.1) posturas con manos en el suelo: 3062
+  con CoM dentro del pie (margen>5mm): 118
+  margen 0.048 fi 90 cad 120 rod 0 tob 30 hombro 100 codo 20 | CoM-punta -0.048 mano-punta 0.099 | rodilla 0.60 Nm
+  margen 0.047 fi 85 cad 130 rod 30 tob 15 hombro 80 codo 0 | CoM-punta -0.047 mano-punta 0.017 | rodilla 0.38 Nm
+  margen 0.047 fi 85 cad 130 rod 30 tob 15 hombro 70 codo 20 | CoM-punta -0.049 mano-punta 0.018 | rodilla 0.37 Nm
+('R1', 130, 0.11, 0.11) posturas con manos en el suelo: 4032
+  con CoM dentro del pie (margen>5mm): 287
+  margen 0.048 fi 85 cad 120 rod 10 tob 25 hombro 90 codo 20 | CoM-punta -0.048 mano-punta 0.087 | rodilla 0.53 Nm
+  margen 0.048 fi 85 cad 130 rod 30 tob 15 hombro 70 codo 40 | CoM-punta -0.048 mano-punta 0.053 | rodilla 0.37 Nm
+  margen 0.047 fi 80 cad 130 rod 40 tob 10 hombro 60 codo 20 | CoM-punta -0.049 mano-punta -0.001 | rodilla 0.29 Nm
+('R1', 140, 0.085, 0.085) posturas con manos en el suelo: 2326
+  con CoM dentro del pie (margen>5mm): 31
+  margen 0.039 fi 90 cad 140 rod 30 tob 20 hombro 90 codo 0 | CoM-punta -0.057 mano-punta 0.021 | rodilla 0.37 Nm
+  margen 0.028 fi 90 cad 140 rod 20 tob 30 hombro 100 codo 0 | CoM-punta -0.068 mano-punta 0.034 | rodilla 0.41 Nm
+  margen 0.027 fi 90 cad 140 rod 20 tob 30 hombro 90 codo 20 | CoM-punta -0.069 mano-punta 0.034 | rodilla 0.40 Nm
+('R1', 140, 0.1, 0.1) posturas con manos en el suelo: 3888
+  con CoM dentro del pie (margen>5mm): 271
+  margen 0.048 fi 90 cad 120 rod 0 tob 30 hombro 100 codo 20 | CoM-punta -0.048 mano-punta 0.099 | rodilla 0.60 Nm
+  margen 0.048 fi 90 cad 140 rod 40 tob 10 hombro 60 codo 60 | CoM-punta -0.048 mano-punta 0.039 | rodilla 0.30 Nm
+  margen 0.047 fi 90 cad 140 rod 40 tob 10 hombro 60 codo 20 | CoM-punta -0.049 mano-punta -0.028 | rodilla 0.29 Nm
+('R1', 140, 0.11, 0.11) posturas con manos en el suelo: 5021
+  con CoM dentro del pie (margen>5mm): 557
+  margen 0.048 fi 85 cad 140 rod 50 tob 5 hombro 40 codo 60 | CoM-punta -0.048 mano-punta -0.007 | rodilla 0.22 Nm
+  margen 0.048 fi 85 cad 120 rod 10 tob 25 hombro 90 codo 20 | CoM-punta -0.048 mano-punta 0.087 | rodilla 0.53 Nm
+  margen 0.048 fi 85 cad 130 rod 30 tob 15 hombro 70 codo 40 | CoM-punta -0.048 mano-punta 0.053 | rodilla 0.37 Nm
+('R2', 120, 0.085, 0.085) posturas con manos en el suelo: 7559
+  con CoM dentro del pie (margen>5mm): 0
+  margen -0.002 fi 75 cad 60 rod 100 tob 85 hombro 60 codo 0 | CoM-punta 0.002 mano-punta 0.056 | rodilla 0.95 Nm
+  margen -0.002 fi 75 cad 60 rod 100 tob 85 hombro 60 codo 20 | CoM-punta 0.002 mano-punta 0.085 | rodilla 0.95 Nm
+  margen -0.004 fi 75 cad 60 rod 100 tob 85 hombro 70 codo 0 | CoM-punta 0.004 mano-punta 0.085 | rodilla 0.96 Nm
+('R2', 120, 0.11, 0.11) posturas con manos en el suelo: 9153
+  con CoM dentro del pie (margen>5mm): 0
+  margen -0.000 fi 50 cad 50 rod 90 tob -90 hombro 70 codo 0 | CoM-punta 0.000 mano-punta 0.140 | rodilla 0.69 Nm
+  margen -0.000 fi 65 cad 50 rod 100 tob 85 hombro 60 codo 40 | CoM-punta -0.000 mano-punta 0.141 | rodilla 0.93 Nm
+  margen -0.001 fi 50 cad 40 rod 100 tob -90 hombro 10 codo 40 | CoM-punta 0.001 mano-punta 0.011 | rodilla 0.70 Nm
+('R3', 120, 0.08, 0.09) posturas con manos en el suelo: 758
+  con CoM dentro del pie (margen>5mm): 54
+  margen 0.048 fi 85 cad 120 rod 20 tob 15 hombro 100 codo 0 | CoM-punta -0.048 mano-punta 0.094 | rodilla 0.30 Nm
+  margen 0.048 fi 90 cad 120 rod 10 tob 20 hombro 120 codo 0 | CoM-punta -0.048 mano-punta 0.128 | rodilla 0.36 Nm
+  margen 0.047 fi 85 cad 120 rod 20 tob 15 hombro 90 codo 0 | CoM-punta -0.049 mano-punta 0.067 | rodilla 0.30 Nm
+('R3', 140, 0.08, 0.09) posturas con manos en el suelo: 1198
+  con CoM dentro del pie (margen>5mm): 188
+  margen 0.048 fi 90 cad 130 rod 30 tob 10 hombro 60 codo 0 | CoM-punta -0.048 mano-punta -0.030 | rodilla 0.24 Nm
+  margen 0.048 fi 75 cad 140 rod 70 tob -5 hombro 60 codo 0 | CoM-punta -0.048 mano-punta 0.016 | rodilla 0.04 Nm
+  margen 0.048 fi 80 cad 140 rod 60 tob -0 hombro 110 codo 0 | CoM-punta -0.048 mano-punta 0.132 | rodilla 0.11 Nm

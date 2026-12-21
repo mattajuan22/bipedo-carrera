@@ -175,6 +175,8 @@ Criterio de selección (para discutir): la marcha ganadora es la de mayor veloci
 
 ---
 
+> Actualización 21-dic-2026: se suma una cuarta marcha, **K4 "tronco activo"** (rotación de pelvis, braceo e inclinación). Ver informe 07. El diseño de pie para trotar está en el informe 08.
+
 ## 5. Recomendaciones para el diseño de R1 que salen de este análisis
 
 1. **Pitch de cadera con STS3250** (o con una correa que acelere la STS3215). Es lo que más sube el techo de velocidad [E].
@@ -184,7 +186,7 @@ Criterio de selección (para discutir): la marcha ganadora es la de mayor veloci
 5. **Despeje del pie mínimo y adaptable:** cada milímetro de despeje cuesta cadencia en la rodilla [E].
 6. **Braceo** coordinado en K2 y K3.
 7. **Probar arranque y frenado**, no solo velocidad crucero (Tiangong y Cassie).
-8. **No alargar la pierna todavía:** alargarla sube la velocidad con √L, pero también el par de rodilla al levantarse. Se decide después de comparar las marchas.
+8. **No alargar la pierna todavía** (confirmado por Danna el 21-dic-2026): alargarla sube la velocidad con √L, pero también el par de rodilla al levantarse. Se decide después de comparar las marchas.
 
 ## 6. Incertidumbres
 

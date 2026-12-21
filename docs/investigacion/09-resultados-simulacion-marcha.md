@@ -11,7 +11,7 @@
 1. **La mejor combinación es K4 (tronco activo) con el pie P2 (balancín + dedo pasivo), pero la ventaja del pie es moderada.** En 30 adoquines que el optimizador no vio, K4 + P2 dio **0 caídas, 0,19 m/s de media y 0,13 m/s en la peor corrida**. El pie plano P0, con el mismo presupuesto de optimización, dio 0 caídas y 0,18 m/s de media, pero se quedó casi atascado en una corrida (0,01 m/s). P2 gana sobre todo en **regularidad**, en plano (0,23 contra 0,21 m/s) y en **~16 % menos calentamiento de los servos**. El pie P3 (P2 con suela blanda) no mejoró a P2.
 2. **Ninguna marcha llega a los 0,25 m/s pedidos en adoquín.** El robot se queda en 0,14–0,19 m/s: el límite en adoquín es el **equilibrio**, no la velocidad de la cadera que predecía el informe 06.
 3. **La rodilla es el cuello de botella mecánico.** En todas las marchas rápidas llega al **par de bloqueo (2,94 N·m)** y pasa el 35–44 % del tiempo por encima del par nominal. El pie P2 es el que menos la carga (35 %).
-4. **El trote (K3) no salió.** Con servos STS3215 y este método paramétrico no apareció fase de vuelo útil (≤ 3 % del tiempo) y el robot casi no avanza. Para trotar hará falta aprendizaje por refuerzo o un actuador más fuerte en rodilla y cadera.
+4. **El trote (K3) no salió y K1 no sirve a velocidad.** K3 llega a 10 % de tiempo en el aire pero avanza solo 0,06 m/s en adoquín; K1 a 0,25 m/s se cae en 21 de 30 adoquines. Para trotar hará falta aprendizaje por refuerzo o un actuador más fuerte en rodilla y cadera.
 5. **De los brazos y el tronco, lo que sirve es el braceo; el giro de pelvis no.** El optimizador siempre elige ±12–25° de braceo y casi nada de giro de pelvis (0–4,9°). Todas las versiones convergen a **pasos cortos y rápidos** (~0,15 s por paso).
 6. **Corregir dónde se pisa (ajuste tipo Raibert) es lo que más sube la robustez:** al añadirlo (junto con fijar la velocidad pedida), K2 pasó de 6/30 a 1/30 caídas en adoquín.
 
@@ -56,8 +56,10 @@ K2, K3 y K4 incluyen **ajuste del punto de apoyo** (k_sx, k_sy: el pie se adelan
 | Marcha | Pie | v pedida | Plano: caídas | Plano: v real | Adoquín: caídas | Adoquín: v real (mín) | Rodilla sobre nominal | Vuelo | Empujón máx. (frontal / lateral) | Archivo |
 |---|---|---|---|---|---|---|---|---|---|---|
 | K1 | P0 | 0.11 | 0/10 | 0.07 | 3/30 | 0.01 (-0.03) | 14 % | 0 % | 4.0 / 4.0 N | `eval_K1_P0.json` |
+| K1 | P0 | 0.25 | 0/10 | 0.13 | 21/30 | 0.11 (0.04) | 36 % | 1 % | 4.0 / 3.0 N | `eval_K1_P0_v25.json` |
 | K2 | P0 | 0.25 | 0/10 | 0.16 | 1/30 | 0.14 (0.06) | 42 % | 2 % | 4.0 / 4.0 N | `eval_K2_P0_v25.json` |
 | K3 | P0 | 0.20 | 0/10 | 0.00 | 3/30 | 0.03 (0.01) | 28 % | 3 % | 2.0 / 4.0 N | `eval_K3_P0.json` |
+| K3 | P0 | 0.25 | 0/10 | 0.09 | 3/30 | 0.06 (0.00) | 25 % | 10 % | 2.0 / 2.5 N | `eval_K3_P0_v25.json` |
 | K4 | P0 | 0.17 | 0/10 | 0.13 | 4/30 | 0.07 (-0.03) | 26 % | 1 % | 3.0 / 4.0 N | `eval_K4_P0.json` |
 | K4 | P0 | 0.25 | 0/10 | 0.18 | 1/30 | 0.16 (0.12) | 44 % | 2 % | 4.0 / 4.0 N | `eval_K4_P0_v25.json` |
 | K4 | P0 | 0.25 | 0/10 | 0.21 | 0/30 | 0.18 (0.01) | 37 % | 4 % | 4.0 / 3.0 N | `eval_K4_P0_v25_extra.json` |
@@ -78,7 +80,9 @@ Notas de lectura:
 - **K3 (trote):** sin vuelo real. El optimizador "prefiere" no trotar porque cada aterrizaje sobre adoquín es una caída posible.
 - **K4 (tronco activo):** el mejor con pie plano: 1/30 caídas, 0,16 m/s en adoquín, 0,18 en plano.
 
-> K1 y K3 en la ronda 2 (0,25 m/s fija, con ajuste del apoyo) se están optimizando y se agregarán aquí. A las 6 generaciones K1 todavía se cae en la mayoría de los adoquines de entrenamiento.
+**K1 y K3 con las mismas condiciones que K2 y K4** (0,25 m/s fija, ronda 2):
+- **K1 empeora mucho:** se cae en **21 de 30** adoquines (0,11 m/s los que llegan). El plan de ZMP con pasos más rápidos no tolera las juntas; con más velocidad el control preventivo queda sin margen. Se descarta para la carrera.
+- **K3 vuela algo más, pero no avanza:** 10 % del tiempo en el aire (antes 3 %), 3/30 caídas y solo **0,06 m/s** en adoquín (0,09 en plano). El robot salta casi en el sitio: con STS3215 no hay par para empujar hacia adelante y además despegar. Aguanta menos empujón (2 / 2,5 N).
 
 ### 2.3 Pies (con K4 a 0,25 m/s)
 

@@ -1,94 +1,26 @@
-K1 P0 gen 0 mejor 1.528 media 1.673 (21s)
-K1 P0 gen 1 mejor 1.379 media 1.621 (44s)
-K1 P0 gen 2 mejor 1.371 media 1.626 (67s)
-K1 P0 gen 3 mejor 1.178 media 1.611 (100s)
-K1 P0 gen 4 mejor 1.279 media 1.566 (125s)
-Process ForkPoolWorker-1:
-Process ForkPoolWorker-4:
-Process ForkPoolWorker-2:
-Traceback (most recent call last):
-Traceback (most recent call last):
-Process ForkPoolWorker-3:
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
-    self.run()
-    ~~~~~~~~^^
-  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 114, in worker
-    task = get()
-  File "/usr/local/lib/python3.13/multiprocessing/queues.py", line 385, in get
-    res = self._reader.recv_bytes()
-  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 221, in recv_bytes
-    buf = self._recv_bytes(maxlength)
-  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 435, in _recv_bytes
-    buf = self._recv(4)
-  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 400, in _recv
-    chunk = read(handle, remaining)
-KeyboardInterrupt
-  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
-    self.run()
-    ~~~~~~~~^^
-  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ~~~~^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
-    return list(map(*args))
-  File "/home/user/bipedo-carrera/sim/optimizar_marcha.py", line 78, in _eval
-    res = marcha.correr(tipo, prm, pie=pie, suelo=suelo, semilla=sem, duracion=DURACION)
-  File "/home/user/bipedo-carrera/sim/marcha.py", line 371, in correr
-    rob.paso()
-    ~~~~~~~~^^
-  File "/home/user/bipedo-carrera/sim/servo.py", line 79, in paso
-    mujoco.mj_step(self.m, self.d)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
-KeyboardInterrupt
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
-    self.run()
-    ~~~~~~~~^^
-  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ~~~~^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
-    return list(map(*args))
-  File "/home/user/bipedo-carrera/sim/optimizar_marcha.py", line 78, in _eval
-    res = marcha.correr(tipo, prm, pie=pie, suelo=suelo, semilla=sem, duracion=DURACION)
-  File "/home/user/bipedo-carrera/sim/marcha.py", line 371, in correr
-    rob.paso()
-    ~~~~~~~~^^
-  File "/home/user/bipedo-carrera/sim/servo.py", line 77, in paso
-    self.tau = np.clip(tau, -tmax, tmax)
-               ~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2240, in _clip_dispatcher
-    def _clip_dispatcher(a, a_min=None, a_max=None, out=None, *, min=None,
-    
-KeyboardInterrupt
-Traceback (most recent call last):
-  File "/home/user/bipedo-carrera/sim/optimizar_marcha.py", line 113, in <module>
-    prm, log = optimizar(tipo, pie, gens, inicio=inicio)
-               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/bipedo-carrera/sim/optimizar_marcha.py", line 98, in optimizar
-    f = pool.map(_eval, [(tipo, pie, x, ep, V_FIJA) for x in X])
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
-    return self._map_async(func, iterable, mapstar, chunksize).get()
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 768, in get
-    self.wait(timeout)
-    ~~~~~~~~~^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 765, in wait
-    self._event.wait(timeout)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/usr/local/lib/python3.13/threading.py", line 660, in wait
-    signaled = self._cond.wait(timeout)
-  File "/usr/local/lib/python3.13/threading.py", line 359, in wait
-    waiter.acquire()
-    ~~~~~~~~~~~~~~^^
-KeyboardInterrupt
+K1 P0 gen 0 mejor 1.528 media 1.673 (30s)
+K1 P0 gen 1 mejor 1.379 media 1.621 (53s)
+K1 P0 gen 2 mejor 1.371 media 1.626 (72s)
+K1 P0 gen 3 mejor 1.178 media 1.611 (93s)
+K1 P0 gen 4 mejor 1.279 media 1.566 (115s)
+K1 P0 gen 5 mejor 1.041 media 1.437 (138s)
+K1 P0 gen 6 mejor 0.920 media 1.381 (168s)
+K1 P0 gen 7 mejor 1.093 media 1.353 (204s)
+K1 P0 gen 8 mejor 0.658 media 1.302 (241s)
+K1 P0 gen 9 mejor 0.846 media 1.185 (286s)
+K1 P0 gen 10 mejor 0.822 media 1.273 (327s)
+K1 P0 gen 11 mejor 0.227 media 1.267 (376s)
+K1 P0 gen 12 mejor 0.580 media 1.099 (425s)
+K1 P0 gen 13 mejor 0.631 media 1.164 (470s)
+K1 P0 gen 14 mejor 0.445 media 1.036 (520s)
+K1 P0 gen 15 mejor 0.878 media 1.109 (549s)
+K1 P0 gen 16 mejor 0.731 media 1.216 (576s)
+K1 P0 gen 17 mejor 0.652 media 1.094 (604s)
+K1 P0 gen 18 mejor 0.799 media 1.092 (636s)
+K1 P0 gen 19 mejor 0.668 media 1.050 (666s)
+K1 P0 gen 20 mejor 0.555 media 1.093 (698s)
+K1 P0 gen 21 mejor 0.426 media 1.110 (727s)
+K1 P0 gen 22 mejor 0.425 media 1.074 (757s)
+K1 P0 gen 23 mejor 0.683 media 0.966 (791s)
+K1 P0 gen 24 mejor 0.286 media 0.921 (827s)
+{"ancho": 0.029872442323837085, "z0": 0.22000554559350646, "h": 0.02141671324515563, "x_off": 0.0018970127036869976, "lean": 8.15928306568152, "k_pitch": 1.104581557888991, "k_roll": 1.8805284410576704, "k_gp": 0.20312192657291794, "k_gr": 0.2436561188011932, "k_hr": 0.579931243529566, "T": 0.324475175124731, "ds": 0.10000027597170438, "zc": 0.2876714753416876, "v": 0.25}

@@ -225,6 +225,7 @@ def generar(p: Params) -> str:
     return f"""<mujoco model="bipedo_{p.candidato}_{p.torso}">
   <compiler angle="degree" autolimits="true"/>
   <option timestep="0.002" integrator="implicitfast"/>
+  <visual><global offwidth="1280" offheight="720"/></visual>
   <default>
     <default class="servo">
       <joint armature="0.01" damping="0.05" frictionloss="0.05" limited="true"/>

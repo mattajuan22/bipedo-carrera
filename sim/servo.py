@@ -43,6 +43,12 @@ class Robot:
         self.w0 = np.array([s.w0 for s in sp])
         self.kp = np.array([s.kp for s in sp])
         self.kd = np.array([s.kd for s in sp])
+        # Articulaciones pasivas (dedo del pie): sin servo, solo su resorte del MJCF
+        self.pasiva = np.array([n.startswith("dedo") for n in self.nombres])
+        self.kp[self.pasiva] = 0.0
+        self.kd[self.pasiva] = 0.0
+        self.tau_b[self.pasiva] = 0.0
+        self.tau_n[self.pasiva] = 1.0
         self.limite = np.ones(len(sp))   # fracción del par de bloqueo permitida (límite de par por software)
         self.objetivo = np.zeros(len(sp))
         self.tau = np.zeros(len(sp))

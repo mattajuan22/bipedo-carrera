@@ -28,6 +28,13 @@ class Params:
     sep_cadera: float = 0.045     # media separación lateral de las caderas
     pie_largo: float = 0.12
     pie_ancho: float = 0.07
+    pie: str = "P0"               # P0 plano actual, P1 balancín, P2 balancín + dedo, P3 P2 + suela blanda
+    plano_atras: float = -0.015   # zona plana del pie de balancín (marco del tobillo)
+    plano_adelante: float = 0.030
+    radio_talon: float = 0.06
+    radio_punta: float = 0.12
+    largo_dedo: float = 0.03
+    rigidez_dedo: float = 0.8     # N·m/rad
     torso_alto: float = 0.13
     torso_ancho: float = 0.13
     torso_prof: float = 0.07
@@ -81,6 +88,8 @@ def _pie(p: Params, lado):
                       f'{x0 + L/2 - 0.008} {yi:.4f} {z + 0.008 + dz:.4f}" size="0.008" '
                       f'mass="{p.masa_pie / 5:.4f}" class="pie"/>')
         return "\n".join(gs)
+    if p.pie in ("P1", "P2", "P3"):
+        return _pie_balancin(p, lado)
     # Pie plano tipo "pezuña": placa con cuatro almohadillas
     gs = [f'<geom type="box" size="{L/2} {W/2} 0.004" pos="{x0} 0 {z + 0.010}" mass="{p.masa_pie * 0.6:.4f}" class="pie"/>']
     for sx in (-1, 1):
@@ -88,6 +97,58 @@ def _pie(p: Params, lado):
             gs.append(f'<geom type="sphere" size="0.006" pos="{x0 + sx * (L/2 - 0.012)} {sy * (W/2 - 0.012)} {z + 0.006}" '
                       f'mass="{p.masa_pie * 0.1:.4f}" class="pie"/>')
     return "\n".join(gs)
+
+
+def _perfil_balancin(x, p: Params):
+    """Altura de la suela sobre el plano en la posición x (marco del tobillo) para el pie de balancín."""
+    if x < p.plano_atras:
+        dx = p.plano_atras - x
+        return p.radio_talon - np.sqrt(max(p.radio_talon ** 2 - dx ** 2, 0))
+    if x > p.plano_adelante:
+        dx = x - p.plano_adelante
+        return p.radio_punta - np.sqrt(max(p.radio_punta ** 2 - dx ** 2, 0))
+    return 0.0
+
+
+def _pie_balancin(p: Params, lado):
+    """Pies del informe 08.
+
+    P1: talón y punta curvos (balancín), rígido.
+    P2: P1 con dedo pasivo: los últimos 3 cm giran con una bisagra elástica (resorte + amortiguador).
+    P3: P2 con suela blanda (contacto más complaciente, ~3 mm de compresión).
+    La suela se aproxima con cápsulas transversales sobre el perfil.
+    """
+    L, W = p.pie_largo, p.pie_ancho
+    z = -p.alto_tobillo
+    x0 = 0.015
+    xa, xb = x0 - L / 2, x0 + L / 2
+    rc = 0.005  # radio de las cápsulas de la suela
+    blando = ' solref="0.03 1" solimp="0.6 0.95 0.004"' if p.pie == "P3" else ""
+    x_dedo = xb - p.largo_dedo if p.pie in ("P2", "P3") else xb + 1
+    xs = np.arange(xa + rc, xb - rc + 1e-9, 0.01)
+    xs = np.unique(np.concatenate([xs, [xb - rc, p.plano_atras, p.plano_adelante]]))
+    pie, dedo = [], []
+    for x in xs:
+        zc = z + rc + _perfil_balancin(x, p)
+        destino = dedo if x > x_dedo else pie
+        xr = x - x_dedo if destino is dedo else x
+        zr = zc - (z + rc) if destino is dedo else zc
+        destino.append(f'<geom type="capsule" fromto="{xr:.4f} {-W/2 + rc:.4f} {zr:.4f} {xr:.4f} {W/2 - rc:.4f} {zr:.4f}" '
+                       f'size="{rc}" mass="0.001" class="pie"{blando}/>')
+    m_placa = p.masa_pie * (0.75 if dedo else 1.0) - 0.001 * len(pie)
+    xc = (xa + min(x_dedo, xb)) / 2
+    pie.insert(0, f'<geom type="box" size="{(min(x_dedo, xb) - xa)/2:.4f} {W/2} 0.003" pos="{xc:.4f} 0 {z + 0.012}" '
+                  f'mass="{max(m_placa, 0.005):.4f}" contype="0" conaffinity="0" class="pie"/>')
+    xml = "\n".join(pie)
+    if dedo:
+        m_dedo = p.masa_pie * 0.25 - 0.001 * len(dedo)
+        xml += f"""
+<body name="dedo_{lado}" pos="{x_dedo:.4f} 0 {z + rc:.4f}">
+  <joint name="dedo_{lado}" axis="0 -1 0" range="0 40" stiffness="{p.rigidez_dedo}" damping="0.01" armature="0.0001"/>
+  <geom type="box" size="{p.largo_dedo/2:.4f} {W/2} 0.003" pos="{p.largo_dedo/2:.4f} 0 0.007" mass="{max(m_dedo, 0.002):.4f}" contype="0" conaffinity="0" class="pie"/>
+  {"".join(dedo)}
+</body>"""
+    return xml
 
 
 def _pierna(p: Params, lado):
@@ -255,7 +316,7 @@ def generar(p: Params) -> str:
 
 CANDIDATOS = ("R1", "R2", "R3")
 
-_GRUPOS = (("cadera", "muslo", "tibia", "tobillo", "pie"), ("hombro", "brazo", "antebrazo"))
+_GRUPOS = (("cadera", "muslo", "tibia", "tobillo", "pie", "dedo"), ("hombro", "brazo", "antebrazo"))
 
 
 def asignar_choques(m, internos=True):

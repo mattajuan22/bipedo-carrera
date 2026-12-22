@@ -34,9 +34,24 @@ OUT = "resultados/marcha"
 
 V_FIJA = None   # si se da, la velocidad comandada no se optimiza
 
+# Terreno de adoquín ("adoquin" brusco o "adoquin_suave") y variante de mejoras del informe 10.
+SUELO_ADO = os.environ.get("SUELO_ADO", "adoquin")
+VARIANTE = os.environ.get("VARIANTE", "")
+MEJORAS = {   # variante -> (rangos extra, banderas fijas)
+    "": ({}, {}),
+    "base": ({}, {}),
+    "control": (dict(k_cp=(0.0, 1.5), k_cpy=(0.0, 1.5), k_t=(0.0, 0.8)), dict(mejora_control=1.0)),
+    "estirada": (dict(z0=(0.262, 0.278)), {}),
+    "rodilla": (dict(k_res=(0.0, 1.2), q_res=(0.0, 45.0)), dict(mejora_rodilla=1.0, n_rod=1.4)),
+}
+MEJORAS["control_rodilla"] = ({**MEJORAS["control"][0], **MEJORAS["rodilla"][0]},
+                              {**MEJORAS["control"][1], **MEJORAS["rodilla"][1]})
+MEJORAS["todo"] = ({**MEJORAS["control"][0], **MEJORAS["estirada"][0], **MEJORAS["rodilla"][0]},
+                   {**MEJORAS["control"][1], **MEJORAS["rodilla"][1]})
+
 
 def espacio(tipo):
-    r = {**RANGOS["comun"], **RANGOS[tipo]}
+    r = {**RANGOS["comun"], **RANGOS[tipo], **MEJORAS[VARIANTE][0]}
     if V_FIJA is not None:
         r.pop("v", None)
     return list(r), np.array([r[k] for k in r], float)
@@ -48,12 +63,13 @@ def a_params(tipo, z):
     prm = {n: float(lo + zi * (hi - lo)) for n, (lo, hi), zi in zip(nombres, lim, z)}
     if V_FIJA is not None:
         prm["v"] = V_FIJA
+    prm.update(MEJORAS[VARIANTE][1])
     return prm
 
 
 def a_z(tipo, prm):
     nombres, lim = espacio(tipo)
-    base = {**marcha.DEFECTO[tipo], **prm}
+    base = {**marcha.DEFECTO[tipo], **dict(k_cp=0.0, k_cpy=0.0, k_t=0.0, k_res=0.0, q_res=0.0), **prm}
     return np.array([(base[n] - lo) / (hi - lo) for n, (lo, hi) in zip(nombres, lim)]).clip(0, 1)
 
 
@@ -84,7 +100,7 @@ def _eval(args):
 
 def optimizar(tipo, pie, gens=40, popsize=16, inicio=None, sigma=0.15, semilla=1):
     for s in SEMILLAS_ENTRENO:
-        marcha.hfield(s)
+        marcha.hfield(s, SUELO_ADO)
     z0 = a_z(tipo, inicio or {})
     es = cma.CMAEvolutionStrategy(z0, sigma, {"bounds": [0, 1], "popsize": popsize, "verbose": -9, "seed": semilla})
     log = []
@@ -93,7 +109,7 @@ def optimizar(tipo, pie, gens=40, popsize=16, inicio=None, sigma=0.15, semilla=1
         for g in range(gens):
             rng = np.random.default_rng(1000 + g)
             ep = [("plano", int(s)) for s in rng.integers(0, 10**6, 1)] + \
-                 [("adoquin", int(s)) for s in rng.choice(SEMILLAS_ENTRENO, 6, replace=False)]
+                 [(SUELO_ADO, int(s)) for s in rng.choice(SEMILLAS_ENTRENO, 6, replace=False)]
             X = es.ask()
             f = pool.map(_eval, [(tipo, pie, x, ep, V_FIJA) for x in X])
             es.tell(X, f)
@@ -114,6 +130,11 @@ if __name__ == "__main__":
     sufijo = f"_v{int(round(V_FIJA * 100)):02d}" if V_FIJA is not None else ""
     if len(sys.argv) > 6:
         sufijo += sys.argv[6]
-    json.dump(dict(tipo=tipo, pie=pie, v_fija=V_FIJA, params=prm, log=log),
+    if VARIANTE:
+        sufijo += f"_{VARIANTE}"
+    if SUELO_ADO != "adoquin":
+        sufijo += "_suave"
+    sufijo += os.environ.get("SUFIJO", "")
+    json.dump(dict(tipo=tipo, pie=pie, v_fija=V_FIJA, variante=VARIANTE, suelo_adoquin=SUELO_ADO, params=prm, log=log),
               open(f"{OUT}/opt_{tipo}_{pie}{sufijo}.json", "w"), indent=1)
     print(json.dumps(prm))

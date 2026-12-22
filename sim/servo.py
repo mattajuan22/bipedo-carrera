@@ -53,6 +53,10 @@ class Robot:
         self.objetivo = np.zeros(len(sp))
         self.tau = np.zeros(len(sp))
         self.id_torso = self.m.body("torso").id
+        # Resorte paralelo opcional (mecanismo de rodilla): índices, rigidez N·m/rad, ángulo de inicio rad.
+        # Es de un solo lado: solo empuja hacia la extensión cuando la articulación pasa de q_ini.
+        self.resorte = None
+        self.tau_resorte = np.zeros(len(sp))
 
     def idx(self, nombre):
         return self.nombres.index(nombre)
@@ -75,7 +79,13 @@ class Robot:
             tau = self.kp * (self.objetivo - q) - self.kd * w
             tmax = self.tau_b * np.clip(1 - np.abs(w) / self.w0, 0.0, 1.0) * self.limite
             self.tau = np.clip(tau, -tmax, tmax)
-            self.d.qfrc_applied[self.vadr] = self.tau
+            total = self.tau
+            if self.resorte is not None:
+                idx, k, q_ini = self.resorte
+                self.tau_resorte[:] = 0.0
+                self.tau_resorte[idx] = -k * np.clip(q[idx] - q_ini, 0.0, None)
+                total = self.tau + self.tau_resorte
+            self.d.qfrc_applied[self.vadr] = total
             mujoco.mj_step(self.m, self.d)
 
     def fijar_pose(self, pose: dict, altura=None):

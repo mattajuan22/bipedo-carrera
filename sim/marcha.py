@@ -129,6 +129,13 @@ class Controlador:
         self.desvio = {"izq": (0.0, 0.0), "der": (0.0, 0.0)}
         self.ultimo = {"izq": (0.0, 0.0), "der": (0.0, 0.0)}
         self.en_vuelo = {"izq": False, "der": False}
+        # Punto 1 (mejora_control): pisada por punto de captura, ritmo que se acelera al perder el
+        # equilibrio y espera del contacto al final del vuelo.
+        self.cp = (0.0, 0.0)
+        self.vel_f = np.zeros(2)
+        self.espera = 0.0
+        self.bajar = {"izq": 0.0, "der": 0.0}
+        self.dz_apoyo = {"izq": 0.0, "der": 0.0}
         if tipo == "K1":
             self.plan = plan_k1(self.p, duracion, t_rampa)
 
@@ -146,7 +153,12 @@ class Controlador:
         roll, pitch, wr, wp = imu
         dx = p.get("k_sx", 0.0) * pitch + p.get("k_sxd", 0.0) * wp
         dy = p.get("k_sy", 0.0) * roll + p.get("k_syd", 0.0) * wr
-        dx, dy = float(np.clip(dx, -0.04, 0.04)), float(np.clip(dy, -0.03, 0.03))
+        lim_x, lim_y = 0.04, 0.03
+        if p.get("mejora_control"):
+            dx += p.get("k_cp", 0.0) * self.cp[0]
+            dy += p.get("k_cpy", 0.0) * self.cp[1]
+            lim_x, lim_y = 0.05, 0.04
+        dx, dy = float(np.clip(dx, -lim_x, lim_x)), float(np.clip(dy, -lim_y, lim_y))
         out = {}
         for lado, off in (("izq", 0.0), ("der", 0.5)):
             u = (self.fase + off) % 1.0
@@ -155,12 +167,14 @@ class Controlador:
             if u < 1 - r:
                 if self.en_vuelo[lado]:                # acaba de aterrizar: guardar el desvío de la pisada
                     self.desvio[lado] = self.ultimo[lado]
+                    self.dz_apoyo[lado] = self.bajar[lado]
+                    self.bajar[lado] = 0.0
                     self.en_vuelo[lado] = False
                 s = u / (1 - r)
                 ox, oy = self.desvio[lado]
                 x = (S / 2 + ox) - (S + ox) * s
                 y = y0 + oy * (1 - s)
-                z = -p["z0"] - p.get("empuje", 0.0) * np.sin(np.pi * s)
+                z = -p["z0"] - p.get("empuje", 0.0) * np.sin(np.pi * s) - self.dz_apoyo[lado] * (1 - s)
                 apoyo = True
             else:
                 self.en_vuelo[lado] = True
@@ -172,7 +186,7 @@ class Controlador:
                 x = ini_x + (fin_x - ini_x) * k
                 y = ini_y + (fin_y - ini_y) * k
                 self.ultimo[lado] = (dx, dy)
-                z = -p["z0"] + p["h"] * np.sin(np.pi * s) ** 2
+                z = -p["z0"] + p["h"] * np.sin(np.pi * s) ** 2 - self.bajar[lado]
                 apoyo = False
             y -= p["A_y"] * np.sin(2 * np.pi * (self.fase + p["fase_y"]))
             out[lado] = (np.array([x + p["x_off"], y, z]), apoyo, u)
@@ -202,10 +216,31 @@ class Controlador:
             out[lado] = (np.array([rel[0], rel[1], -p["z0"] + alto[sg]]), apoyo[sg], 0.0)
         return out
 
-    def objetivos(self, t, imu, contactos):
+    def objetivos(self, t, imu, contactos, vel=None):
         """imu: (roll, pitch, w_roll, w_pitch) del torso. contactos: {'izq': N, 'der': N}.
+        vel: velocidad horizontal del torso (m/s, marco del mundo), solo para mejora_control.
         Devuelve dict nombre_articulación -> grados."""
         p = self.p
+        ritmo, sostener = 1.0, False
+        if self.tipo in CICLICAS and p.get("mejora_control"):
+            if vel is not None:
+                a = min(1.0, DT_CONTROL / 0.05)
+                self.vel_f = (1 - a) * self.vel_f + a * np.asarray(vel, float)
+            raiz = np.sqrt(0.22 / G)              # altura aproximada del centro de masa
+            self.cp = ((self.vel_f[0] - self.v_cmd(t)) * raiz, self.vel_f[1] * raiz)
+            err = np.hypot(*self.cp)
+            ritmo = 1.0 + p.get("k_t", 0.0) * min(err / 0.03, 1.0)
+            # esperar el contacto: si el pie en vuelo llega al final sin tocar, se baja hasta 12 mm
+            r = p["r"]
+            for lado, off in (("izq", 0.0), ("der", 0.5)):
+                u = (self.fase + off) % 1.0
+                if u >= 1 - r and (u - (1 - r)) / r > 0.95 and contactos[lado] < 3.0 \
+                        and self.espera < p.get("espera_max", 0.3) * p["T"]:
+                    sostener = True
+                    self.espera += DT_CONTROL
+                    self.bajar[lado] = min(self.espera * 0.15, 0.012)
+            if not sostener:
+                self.espera = 0.0
         if self.tipo in CICLICAS:
             # cambio de pie adelantado por contacto (solo sin fase de vuelo)
             if p["r"] <= 0.5:
@@ -214,7 +249,8 @@ class Controlador:
                     if u > 1 - p["r"] + 0.75 * p["r"] and contactos[lado] > 3.0:
                         self.fase = (1.0 - off) % 1.0
             pies = self._pies_ciclicos(t, imu)
-            self.fase = (self.fase + DT_CONTROL / (2 * p["T"])) % 1.0
+            if not sostener:
+                self.fase = (self.fase + ritmo * DT_CONTROL / (2 * p["T"])) % 1.0
         else:
             pies = self._pies_k1(t)
         roll, pitch, wr, wp = imu
@@ -254,14 +290,21 @@ class Controlador:
 # Evaluación
 # --------------------------------------------------------------------------------------------
 HF_DIR = "/tmp/adoquin_marcha"
+# "adoquin": el terreno brusco del informe 03 (juntas 5–15 mm, 5–10 mm de hondo, desnivel ±5 mm, inclinación 1,5°).
+# "adoquin_suave": adoquín bien colocado y algo gastado (juntas 3–8 mm, 2–4 mm de hondo, desnivel ±2 mm, 0,75°).
+TERRENOS = {
+    "adoquin": dict(),
+    "adoquin_suave": dict(junta=(0.003, 0.008), prof=(0.002, 0.004), desnivel=0.002, incl_max=0.75),
+}
 
 
-def hfield(semilla):
+def hfield(semilla, suelo="adoquin"):
     os.makedirs(HF_DIR, exist_ok=True)
-    ruta = f"{HF_DIR}/adoquin_{semilla}.bin"
+    pref = "adoquin" if suelo == "adoquin" else suelo
+    ruta = f"{HF_DIR}/{pref}_{semilla}.bin"
     tam_ruta = ruta + ".tam"
     if not os.path.exists(tam_ruta):
-        H = terreno.generar(lado=4.0, semilla=semilla)
+        H = terreno.generar(lado=4.0, semilla=semilla, **TERRENOS[suelo])
         tam = terreno.guardar(H, ruta + ".tmp")
         os.replace(ruta + ".tmp", ruta)
         with open(tam_ruta, "w") as f:
@@ -299,6 +342,27 @@ def ubicar_en_adoquin(rob, rng, x_ini, intentos=60):
     mujoco.mj_forward(m, d)
 
 
+def mecanismo_rodilla(rob, n=1.4, k_res=0.0, q_res_grados=0.0):
+    """Punto 3: biela que multiplica la fuerza del servo de rodilla por n (y divide su velocidad por n),
+    más un resorte paralelo de un solo lado que ayuda a extender la rodilla cuando pasa de q_res.
+    Vista desde la articulación: par ×n, velocidad sin carga ÷n, ganancias e inercia del rotor ×n²,
+    fricción ×n (supuesto: la biela no agrega pérdidas propias)."""
+    m = rob.m
+    idx = np.array([rob.idx("rodilla_izq"), rob.idx("rodilla_der")])
+    rob.tau_b[idx] *= n
+    rob.tau_n[idx] *= n
+    rob.w0[idx] /= n
+    rob.kp[idx] *= n * n
+    rob.kd[idx] *= n * n
+    for i in idx:
+        dof = rob.vadr[i]
+        m.dof_armature[dof] *= n * n
+        m.dof_damping[dof] *= n * n
+        m.dof_frictionloss[dof] *= n
+    if k_res > 0:
+        rob.resorte = (idx, k_res, np.radians(q_res_grados))
+
+
 def _ids_pie(m, lado):
     ids = set()
     for b in range(m.nbody):
@@ -312,14 +376,17 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
            specs=None, al_paso=None):
     """Corre una marcha y devuelve métricas. al_paso(rob, t) se llama en cada paso de control (para grabar)."""
     prm = prm or {}
-    mp_kw = dict(candidato="R1", pie=pie, suelo=suelo)
+    es_ado = suelo.startswith("adoquin")
+    mp_kw = dict(candidato="R1", pie=pie, suelo="adoquin" if es_ado else suelo)
     x_ini = 0.0
-    if suelo == "adoquin":
-        ruta, tam = hfield(semilla)
+    if es_ado:
+        ruta, tam = hfield(semilla, suelo)
         mp_kw.update(hfield_archivo=ruta, hfield_tam=tam)
         x_ini = -1.7
     mp = modelos.Params(**mp_kw)
     rob = servo.Robot(modelos.generar(mp), specs=specs)
+    if prm.get("mejora_rodilla"):
+        mecanismo_rodilla(rob, prm.get("n_rod", 1.4), prm.get("k_res", 0.0), prm.get("q_res", 0.0))
     m, d = rob.m, rob.d
     ctl = Controlador(tipo, {**prm, "sep": mp.sep_cadera}, mp, duracion)
     rng = np.random.default_rng(semilla)
@@ -327,7 +394,7 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
     q0 = ctl.objetivos(0.0, (0, 0, 0, 0), {"izq": 10, "der": 10})
     ctl.fase = 0.0
     rob.fijar_pose(q0)
-    if suelo == "adoquin":
+    if es_ado:
         ubicar_en_adoquin(rob, rng, x_ini)
     else:
         d.qpos[0] = x_ini
@@ -361,7 +428,7 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
                 if m.geom_bodyid[c.geom1] in ids[lado] or m.geom_bodyid[c.geom2] in ids[lado]:
                     mujoco.mj_contactForce(m, d, k, f)
                     cont[lado] += abs(f[0])
-        q = ctl.objetivos(t, (roll, pitch, w[0], w[1]), cont)
+        q = ctl.objetivos(t, (roll, pitch, w[0], w[1]), cont, vel=d.qvel[0:2])
         rob.poner_objetivo(q)
         if empujon is not None and abs(t - empujon[0]) < 0.1:
             d.xfrc_applied[rob.id_torso, :3] = empujon[1]

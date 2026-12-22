@@ -6,6 +6,7 @@ Uso: python evaluar_marcha.py resultados/marcha/opt_K2_P0.json [n_adoquin]
 Guarda resultados/marcha/eval_<K>_<P>.json.
 """
 import json
+import os
 import sys
 from multiprocessing import Pool
 import numpy as np
@@ -24,10 +25,11 @@ def _uno(args):
 def evaluar(ruta, n_ado=30):
     o = json.load(open(ruta))
     tipo, pie, prm = o["tipo"], o["pie"], o["params"]
+    suelo_ado = os.environ.get("SUELO_ADO", o.get("suelo_adoquin", "adoquin"))
     for s in range(100, 100 + n_ado):
-        marcha.hfield(s)
+        marcha.hfield(s, suelo_ado)
     tareas = [(tipo, prm, pie, "plano", s, None) for s in range(10)] + \
-             [(tipo, prm, pie, "adoquin", s, None) for s in range(100, 100 + n_ado)]
+             [(tipo, prm, pie, suelo_ado, s, None) for s in range(100, 100 + n_ado)]
     fuerzas = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0]
     for eje in (0, 1):
         for F in fuerzas:
@@ -63,7 +65,17 @@ def evaluar(ruta, n_ado=30):
     vf = o.get("v_fija")
     sufijo = f"_v{int(round(vf * 100)):02d}" if vf else ""
     out["v_fija"] = vf
-    json.dump(out, open(f"resultados/marcha/eval_{tipo}_{pie}{sufijo}.json", "w"), indent=1)
+    out["suelo_adoquin"] = suelo_ado
+    out["variante"] = o.get("variante", "")
+    out["por_corrida_adoquin"] = [dict(cayo=r["cayo"], v_media=r["v_media"], t=r["t"]) for r in ado]
+    base = os.path.basename(ruta)
+    if base.startswith("opt_"):
+        nombre = "eval_" + base[4:]
+        if suelo_ado != o.get("suelo_adoquin", "adoquin"):
+            nombre = nombre.replace(".json", f"_en_{suelo_ado}.json")
+    else:
+        nombre = f"eval_{tipo}_{pie}{sufijo}.json"
+    json.dump(out, open(f"resultados/marcha/{nombre}", "w"), indent=1)
     return out
 
 

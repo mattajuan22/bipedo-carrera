@@ -14,11 +14,13 @@ import marcha
 FPS = "33.333"
 
 
-def grabar(ruta_json, salida, suelo="plano", semilla=100, duracion=7.0, ancho=640, alto=360, texto=""):
+def grabar(ruta_json, salida, suelo="plano", semilla=100, duracion=7.0, ancho=640, alto=360, texto="", extra=None):
     o = json.load(open(ruta_json))
     estado = {}
 
     def cb(rob, t):
+        if extra is not None:
+            extra(rob, t)
         if "ren" not in estado:
             estado["ren"] = mujoco.Renderer(rob.m, alto, ancho)
             cam = mujoco.MjvCamera()

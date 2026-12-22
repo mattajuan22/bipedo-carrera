@@ -121,3 +121,25 @@ Notas:
 4. **El STS3250 en rodilla no parece necesario por ahora.** La biela da un efecto parecido (+40 % de par) por mucho menos dinero.
 
 Siguiente paso sugerido en simulación: repetir la variante 1 con la velocidad del cuerpo estimada (IMU + cinemática, con ruido y 20 ms de retardo) en vez de la exacta, para saber si la mejora sobrevive en el robot real.
+
+---
+
+## 5. Cómo sería el mecanismo de rodilla (variante 1 + 3)
+
+> Animación: `simulacion/marcha/mecanismo_rodilla_1y3.mp4` (archivos del proyecto), movida con el ángulo y los pares de rodilla registrados en la simulación. Es un esquema: el modelo 3D de MuJoCo no dibuja los engranajes, aplica su efecto como par.
+
+**Transmisión ×1,4 con dos engranajes rectos** (supuesto de diseño, sin CAD todavía):
+- Piñón de 20 dientes en el servo y rueda de 28 dientes fija a la tibia, módulo 1 (diámetros primitivos 20 y 28 mm, distancia entre ejes 24 mm).
+- El servo sube al muslo, 24 mm por encima del eje de rodilla. La rodilla necesita su propio eje con dos rodamientos pequeños (por ejemplo 3 × 10 × 4 mm).
+- El servo gira 1,4 veces lo que gira la rodilla: la rodilla a 150° pide 210° al servo, dentro de su vuelta completa. Hay que multiplicar por 1,4 los ángulos que se le mandan y ajustar sus límites.
+- Se eligen engranajes (o una correa GT2 de 20 y 28 dientes) y no una biela de cuatro barras porque la simulación supuso una relación **constante**. Una biela cambia la relación con el ángulo.
+- Lo delicado es el juego entre dientes: conviene comprar engranajes de POM o metal de módulo 1 en vez de imprimirlos, y ajustar bien la distancia entre ejes.
+
+**Resorte** (lo que eligió el optimizador: 0,29 N·m/rad, empieza a actuar a los 13° de flexión):
+- Un resorte de extensión de ~2 N/mm tirando de un cable que se enrolla en una polea de 12 mm de radio en la rodilla da esa rigidez (rigidez de giro = rigidez del resorte × radio²).
+- Con la rodilla a 75° el resorte tira ~26 N, se estira ~13 mm y aporta ~0,3 N·m. Un poco de holgura en el cable hace que no actúe por debajo de 13°.
+- Aporta poco frente al servo (que llega a ~3,6 N·m en los picos), pero es constante durante el apoyo y le quita carga continua a la rodilla.
+
+**Costo estimado** (sin cotizar): engranajes, rodamientos, eje y resorte, unos 10 USD por rodilla.
+
+**Lo que se pierde:** la velocidad máxima de giro de la rodilla baja de 5,2 a 3,7 rad/s en el modelo. La simulación ya incluye esa pérdida.

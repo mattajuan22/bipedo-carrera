@@ -51,6 +51,7 @@ class Params:
     masa_pie: float = 0.04
     masa_brazo: float = 0.02
     friccion_suelo: float = 0.8
+    torsion_pie: float = 0.0      # fricción de giro de la suela (m). 0 = sin fricción de giro (condim 3, como hasta el informe 10)
     choques_internos: bool = True
     cadera_max: float = 120.0     # flexión máxima de cadera (grados)
     suelo: str = "plano"          # "plano" o "adoquin"
@@ -292,7 +293,7 @@ def generar(p: Params) -> str:
       <geom contype="2" conaffinity="1" rgba="0.15 0.15 0.15 1"/>
     </default>
     <default class="estructura"><geom contype="2" conaffinity="1" rgba="0.9 0.5 0.1 1"/></default>
-    <default class="pie"><geom contype="2" conaffinity="1" rgba="0.2 0.6 0.9 1" friction="0.9 0.01 0.001" solref="0.008 1"/></default>
+    <default class="pie"><geom contype="2" conaffinity="1" rgba="0.2 0.6 0.9 1" {'condim="4" ' if p.torsion_pie > 0 else ''}friction="0.9 {p.torsion_pie if p.torsion_pie > 0 else 0.01} 0.001" solref="0.008 1"/></default>
   </default>
   {asset}
   <worldbody>

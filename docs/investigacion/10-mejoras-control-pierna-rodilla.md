@@ -143,3 +143,41 @@ Siguiente paso sugerido en simulación: repetir la variante 1 con la velocidad d
 **Costo estimado** (sin cotizar): engranajes, rodamientos, eje y resorte, unos 10 USD por rodilla.
 
 **Lo que se pierde:** la velocidad máxima de giro de la rodilla baja de 5,2 a 3,7 rad/s en el modelo. La simulación ya incluye esa pérdida.
+
+---
+
+## 6. Corregir la desviación (variante 1 + 3)
+
+> Pedido de Danna del 22-dic-2026, tras ver los videos: corregir las desviaciones; las 3 caídas de 30 no preocupan tanto.
+
+![Trayectorias vistas desde arriba antes y después del control de rumbo](11-trayectorias-rumbo.png)
+
+**Figura.** Trayectoria del centro de masa vista desde arriba, respecto al punto de salida, en los mismos 30 adoquines suaves nuevos (7 s, ~1,75 m cada una). a) Variante 1 + 3 tal como estaba. b) La misma marcha con la suela con fricción de giro, control de rumbo y regreso a la línea. En rojo, corridas con caída hasta el momento de caer.
+
+### 6.1 Qué causaba el giro
+- **El pie de apoyo giraba sobre el suelo:** con el pie cargado, su giro vertical promedio era de ~30 °/s en plano y ~60 °/s en adoquín, y el rumbo del cuerpo se balanceaba ±12–15° en cada paso.
+- **El modelo no tenía fricción de giro en la suela.** MuJoCo, con su contacto por defecto, no resiste el giro del pie sobre su propio eje vertical; una suela real de TPU sí lo hace. Se agregó con `torsion_pie` en `modelos.py` (0,02 m: el par máximo de giro es 0,02 × la carga vertical, lo esperable para la zona plana de la suela P2 con fricción 0,9). Solo con eso, el balanceo bajó a ±3,7° y el giro medio al final de 10,5° a 6,5°.
+- **Esto también cambia otros resultados:** sin ningún control, la variante 1 + 3 pasa de 3/30 a 1/30 caídas con la suela nueva. **Desde ahora conviene simular siempre con `torsion_pie`**; los números de los informes 09 y 10 son sin ella.
+
+### 6.2 Qué se agregó al control
+- **Control de rumbo:** el rumbo se mide con la IMU (en el robot, integrando el giróscopo) y se filtra con la media de una zancada. Cada pie aterriza girado con la cadera yaw hasta ±8° hacia el lado que corrige, y ese giro se deshace durante el apoyo, así que el cuerpo gira sobre el pie.
+- **Regreso a la línea:** mantener el rumbo no basta, porque el robot también se corre de lado. El rumbo deseado apunta de vuelta a la línea de salida según el desvío lateral estimado (integrando la velocidad lateral, la misma que ya usa la pisada por punto de captura), hasta ±15°.
+- Se probó también alargar el paso de un lado más que del otro (como un vehículo de dos ruedas). Gira poco y no siempre hacia el mismo lado, así que se descartó.
+
+### 6.3 Resultados (30 adoquines suaves nuevos, 7 s)
+| Configuración | Caídas | v media | Rumbo al final (media / máx.) | Desvío lateral (media / máx.) |
+|---|---|---|---|---|
+| 1 + 3 como estaba | 3/30 | 0,30 | 10,5° / 27° | 20 cm / 67 cm |
+| + suela con fricción de giro | 1/30 | 0,29 | 6,5° / 14° | 16 cm / 45 cm |
+| + control de rumbo | 2/30 | 0,29 | 3,2° / 8° | 19 cm / 55 cm |
+| **+ rumbo y regreso a la línea (elegida)** | **1/30** | **0,29** | 9,3° / 22° | **7 cm / 34 cm** |
+| + regreso a la línea más fuerte (k_y 4, kp 1,5) | 4/30 | 0,28 | 12,7° / 28° | 5 cm / 11 cm |
+
+- Con el regreso a la línea, el rumbo al final ya no es cero a propósito: el robot apunta un poco hacia la línea para volver a ella.
+- La versión más fuerte mantiene la línea mejor (ninguna corrida se sale más de 11 cm), pero se cae más y va algo más lenta. Queda como opción si la pista exige carriles estrechos.
+- Evaluación completa (`eval_K4_P2_control_rodilla_rumbo_suave.json`): 1/30 caídas, 0,289 m/s de media (mínima 0,258), 0,295 m/s en plano, rodilla sobre su par nominal el 28 % del tiempo (igual que antes) y aguanta empujones de 3 N de frente y 4 N de lado.
+- Las corridas de 15 s se caen todas a los ~3,7 m porque el terreno simulado mide 4 m y el robot llega al borde. No son caídas reales; para carreras más largas hay que generar terrenos más largos.
+
+### 6.4 Lo que falta para el robot real
+- **El desvío lateral se estima integrando la velocidad** (IMU + cinemática de las piernas). En simulación esa velocidad es exacta; en el robot se acumula error, así que en distancias largas se irá abriendo. Para mantener el carril en una carrera larga hará falta una referencia externa: una cámara que vea las líneas del carril, o una línea pintada y un sensor que la siga.
+- **El rumbo se integra con el giróscopo**, que deriva unos grados por minuto. Para una carrera de menos de un minuto alcanza; si es más larga, conviene un magnetómetro o la misma cámara.

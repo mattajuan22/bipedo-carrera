@@ -136,6 +136,16 @@ class Controlador:
         self.espera = 0.0
         self.bajar = {"izq": 0.0, "der": 0.0}
         self.dz_apoyo = {"izq": 0.0, "der": 0.0}
+        # Control de rumbo (mejora_rumbo): cada pie aterriza girado (cadera yaw) y ese giro se deshace durante
+        # el apoyo, con lo que el cuerpo gira sobre el pie. theta > 0 gira el cuerpo a la izquierda.
+        self.yaw_pie = {"izq": 0.0, "der": 0.0}
+        self.yaw_ini = {"izq": 0.0, "der": 0.0}
+        self.yaw_apoyo = {"izq": 0.0, "der": 0.0}
+        self.vuelo_rumbo = {"izq": False, "der": False}
+        self.rumbo_f = 0.0      # rumbo filtrado (media de ~una zancada, quita el vaivén de cada paso)
+        self.rumbo_int = 0.0    # integral del rumbo (corrige una tendencia fija a girar)
+        self.y_est = 0.0        # desvío lateral estimado integrando la velocidad lateral (odometría)
+        self.dif_paso = 0.0     # paso diferencial: >0 alarga el paso izquierdo y acorta el derecho
         if tipo == "K1":
             self.plan = plan_k1(self.p, duracion, t_rampa)
 
@@ -149,7 +159,7 @@ class Controlador:
         p = self.p
         T, r = p["T"], p["r"]
         v = self.v_cmd(t)
-        S = v * (1 - r) * 2 * T                      # recorrido del pie de apoyo respecto a la pelvis
+        S_base = v * (1 - r) * 2 * T                 # recorrido del pie de apoyo respecto a la pelvis
         roll, pitch, wr, wp = imu
         dx = p.get("k_sx", 0.0) * pitch + p.get("k_sxd", 0.0) * wp
         dy = p.get("k_sy", 0.0) * roll + p.get("k_syd", 0.0) * wr
@@ -163,6 +173,7 @@ class Controlador:
         for lado, off in (("izq", 0.0), ("der", 0.5)):
             u = (self.fase + off) % 1.0
             s_y = 1 if lado == "izq" else -1
+            S = S_base * (1 + s_y * self.dif_paso)
             y0 = s_y * (p["sep"] + p["ancho"])
             if u < 1 - r:
                 if self.en_vuelo[lado]:                # acaba de aterrizar: guardar el desvío de la pisada
@@ -216,7 +227,41 @@ class Controlador:
             out[lado] = (np.array([rel[0], rel[1], -p["z0"] + alto[sg]]), apoyo[sg], 0.0)
         return out
 
-    def objetivos(self, t, imu, contactos, vel=None):
+    def _giro_pies(self, rumbo):
+        """Giro de cada pie respecto a la pelvis (rad) para mantener el rumbo 0 (el de la salida)."""
+        p = self.p
+        k, ki = p.get("k_rumbo", 0.0), p.get("ki_rumbo", 0.0)
+        lim = np.radians(p.get("giro_max", 8.0))
+        a = min(1.0, DT_CONTROL / (2 * p["T"]))
+        self.rumbo_f += a * (rumbo - self.rumbo_f)
+        # volver a la línea de salida: el rumbo deseado apunta hacia y = 0 según el desvío estimado
+        self.y_est += float(self.vel_f[1]) * DT_CONTROL
+        ref = float(np.clip(-p.get("k_y", 0.0) * self.y_est, -np.radians(15), np.radians(15)))
+        err = self.rumbo_f - ref
+        self.rumbo_int = float(np.clip(self.rumbo_int + err * DT_CONTROL, -0.5, 0.5))
+        if p.get("modo_rumbo", "paso") == "paso":
+            # paso diferencial: u = k·rumbo (rad) + ki·integral, como fracción del largo de paso
+            self.dif_paso = float(np.clip(p.get("signo_rumbo", 1.0) * (k * self.rumbo_f + ki * self.rumbo_int)
+                                          + p.get("dif_fijo", 0.0), -p.get("dif_max", 0.4), p.get("dif_max", 0.4)))
+            return {"izq": 0.0, "der": 0.0}
+        theta = float(np.clip(-k * err - ki * self.rumbo_int + np.radians(p.get("giro_fijo", 0.0)), -lim, lim))
+        r = p["r"]
+        for lado, off in (("izq", 0.0), ("der", 0.5)):
+            u = (self.fase + off) % 1.0
+            if u < 1 - r:                                    # apoyo: deshacer el giro de la pisada
+                if self.vuelo_rumbo[lado]:
+                    self.yaw_apoyo[lado] = self.yaw_pie[lado]
+                    self.vuelo_rumbo[lado] = False
+                self.yaw_pie[lado] = self.yaw_apoyo[lado] * (1 - u / (1 - r))
+            else:                                            # vuelo: girar el pie hacia theta
+                if not self.vuelo_rumbo[lado]:
+                    self.yaw_ini[lado] = self.yaw_pie[lado]
+                    self.vuelo_rumbo[lado] = True
+                s = (u - (1 - r)) / r
+                self.yaw_pie[lado] = self.yaw_ini[lado] + (theta - self.yaw_ini[lado]) * minjerk(s)
+        return dict(self.yaw_pie)
+
+    def objetivos(self, t, imu, contactos, vel=None, rumbo=0.0):
         """imu: (roll, pitch, w_roll, w_pitch) del torso. contactos: {'izq': N, 'der': N}.
         vel: velocidad horizontal del torso (m/s, marco del mundo), solo para mejora_control.
         Devuelve dict nombre_articulación -> grados."""
@@ -259,6 +304,7 @@ class Controlador:
             a = p["v"] / self.t_rampa if t < self.t_rampa else 0.0
             lean += p["k_acc"] * np.arctan(a / G)
         psi = np.radians(p.get("psi", 0.0)) * (-np.cos(2 * np.pi * self.fase)) if self.tipo == "K4" else 0.0
+        giro = self._giro_pies(rumbo) if (self.tipo in CICLICAS and p.get("mejora_rumbo")) else {"izq": 0.0, "der": 0.0}
         q = {}
         for lado, (pos, apoyo, u) in pies.items():
             # inclinación del torso: rotar los objetivos de los pies alrededor de la cadera
@@ -272,7 +318,7 @@ class Controlador:
             if apoyo:
                 pitch_pie += p["k_pitch"] * pitch + p["k_gp"] * wp
                 roll_pie += p["k_roll"] * roll + p["k_gr"] * wr
-            ang = self.piernas[lado].ik_planta(pr, yaw=-psi, pitch_pie=pitch_pie, roll_pie=roll_pie)
+            ang = self.piernas[lado].ik_planta(pr, yaw=-psi + giro[lado], pitch_pie=pitch_pie, roll_pie=roll_pie)
             ang[1] += p["k_hr"] * roll * (1 if apoyo else 0)
             for n, v in zip(ARTIC_PIERNA, ang):
                 q[f"{n}_{lado}"] = np.degrees(v)
@@ -378,6 +424,8 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
     prm = prm or {}
     es_ado = suelo.startswith("adoquin")
     mp_kw = dict(candidato="R1", pie=pie, suelo="adoquin" if es_ado else suelo)
+    if prm.get("torsion_pie"):
+        mp_kw["torsion_pie"] = float(prm["torsion_pie"])
     x_ini = 0.0
     if es_ado:
         ruta, tam = hfield(semilla, suelo)
@@ -428,7 +476,8 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
                 if m.geom_bodyid[c.geom1] in ids[lado] or m.geom_bodyid[c.geom2] in ids[lado]:
                     mujoco.mj_contactForce(m, d, k, f)
                     cont[lado] += abs(f[0])
-        q = ctl.objetivos(t, (roll, pitch, w[0], w[1]), cont, vel=d.qvel[0:2])
+        rumbo = np.arctan2(R[1, 0], R[0, 0])   # en el robot: integrando el giróscopo de la IMU
+        q = ctl.objetivos(t, (roll, pitch, w[0], w[1]), cont, vel=d.qvel[0:2], rumbo=rumbo)
         rob.poner_objetivo(q)
         if empujon is not None and abs(t - empujon[0]) < 0.1:
             d.xfrc_applied[rob.id_torso, :3] = empujon[1]

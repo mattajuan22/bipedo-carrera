@@ -7,7 +7,7 @@ Supuestos del STS3215 a 12 V (por confirmar en el banco de pruebas):
 - control interno P con ganancia kp y amortiguamiento kd
 Fricción y armadura del rotor están en el MJCF (clase "servo").
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import numpy as np
 import mujoco
 
@@ -19,10 +19,24 @@ class ServoSpec:
     w0: float = 5.2
     kp: float = 20.0
     kd: float = 0.4
+    # Protección por sobrecarga: más de t_prot segundos seguidos sobre frac_prot del par de bloqueo y el servo
+    # baja a frac_segura hasta que se le pide menos que eso. t_prot = 0 la desactiva.
+    t_prot: float = 0.0
+    frac_prot: float = 0.8
+    frac_segura: float = 0.2
 
 
 STS3215 = ServoSpec()
 STS3250 = ServoSpec(tau_bloqueo=4.9, tau_nominal=1.57, w0=4.7)
+
+# Valores de las piezas reales (informe 12), a 12 V. Los de arriba se dejan para repetir los informes 09 y 10.
+STS3215_REAL = ServoSpec(w0=4.7, t_prot=2.0)
+STS3250_REAL = ServoSpec(tau_bloqueo=4.9, tau_nominal=1.57, w0=7.9, t_prot=2.0)
+
+
+def con_bateria_baja(s: ServoSpec, k=4.2 / 4.7):
+    """Con menos tensión bajan en la misma proporción el par de bloqueo y la velocidad sin carga."""
+    return replace(s, tau_bloqueo=s.tau_bloqueo * k, w0=s.w0 * k)
 
 
 class Robot:
@@ -33,9 +47,17 @@ class Robot:
         import modelos
         modelos.asignar_choques(self.m, internos="choques_internos=False" not in xml)
         self.d = mujoco.MjData(self.m)
-        self.nombres = [self.m.joint(i).name for i in range(1, self.m.njnt)]
-        self.qadr = np.array([self.m.jnt_qposadr[i] for i in range(1, self.m.njnt)])
-        self.vadr = np.array([self.m.jnt_dofadr[i] for i in range(1, self.m.njnt)])
+        # Las articulaciones juego_* (holgura de los engranajes) no tienen motor ni aparecen en nombres
+        todas = {self.m.joint(i).name: i for i in range(1, self.m.njnt)}
+        self.nombres = [n for n in todas if not n.startswith("juego_")]
+        ids = np.array([todas[n] for n in self.nombres])
+        self.qadr = self.m.jnt_qposadr[ids]
+        self.vadr = self.m.jnt_dofadr[ids]
+        self.rango = np.where(self.m.jnt_limited[ids][:, None], self.m.jnt_range[ids], [-np.inf, np.inf])
+        self.i_juego = np.array([i for i, n in enumerate(self.nombres) if "juego_" + n in todas], dtype=int)
+        jj = np.array([todas["juego_" + self.nombres[i]] for i in self.i_juego], dtype=int)
+        self.qadr_juego, self.vadr_juego = self.m.jnt_qposadr[jj], self.m.jnt_dofadr[jj]
+        self.recortar = False    # True: como el servo real, ninguna orden sale del recorrido de la articulación
         specs = specs or {}
         sp = [next((v for k, v in specs.items() if n.startswith(k)), defecto) for n in self.nombres]
         self.tau_b = np.array([s.tau_bloqueo for s in sp])
@@ -43,6 +65,12 @@ class Robot:
         self.w0 = np.array([s.w0 for s in sp])
         self.kp = np.array([s.kp for s in sp])
         self.kd = np.array([s.kd for s in sp])
+        self.t_prot = np.array([s.t_prot for s in sp])
+        self.frac_prot = np.array([s.frac_prot for s in sp])
+        self.frac_segura = np.array([s.frac_segura for s in sp])
+        self.t_sobre = np.zeros(len(sp))               # tiempo seguido por encima del umbral
+        self.protegido = np.zeros(len(sp), bool)
+        self.n_protecciones = np.zeros(len(sp), int)
         # Articulaciones pasivas (dedo del pie): sin servo, solo su resorte del MJCF
         self.pasiva = np.array([n.startswith("dedo") for n in self.nombres])
         self.kp[self.pasiva] = 0.0
@@ -66,18 +94,42 @@ class Robot:
             for i, n in enumerate(self.nombres):
                 if n == k or n.startswith(k + "_"):
                     self.objetivo[i] = np.deg2rad(v)
+        if self.recortar:
+            self.objetivo = np.clip(self.objetivo, self.rango[:, 0], self.rango[:, 1])
 
     def q(self):
-        return self.d.qpos[self.qadr]
+        """Ángulo a la salida del servo (donde está su sensor), con la holgura incluida."""
+        q = self.d.qpos[self.qadr]
+        if len(self.i_juego):
+            q[self.i_juego] += self.d.qpos[self.qadr_juego]
+        return q
 
     def qd(self):
-        return self.d.qvel[self.vadr]
+        w = self.d.qvel[self.vadr]
+        if len(self.i_juego):
+            w[self.i_juego] += self.d.qvel[self.vadr_juego]
+        return w
+
+    def _proteger(self, pedido, tmax):
+        """Limita el par de los servos en protección y actualiza sus relojes."""
+        dt = self.m.opt.timestep
+        activa = self.t_prot > 0
+        self.protegido &= np.abs(pedido) > self.frac_segura * self.tau_b
+        sobre = activa & (np.minimum(np.abs(pedido), tmax) > self.frac_prot * self.tau_b)
+        self.t_sobre = np.where(sobre, self.t_sobre + dt, 0.0)
+        salta = activa & ~self.protegido & (self.t_sobre > self.t_prot)
+        self.n_protecciones += salta
+        self.protegido |= salta
+        return np.where(self.protegido, np.minimum(tmax, self.frac_segura * self.tau_b), tmax)
 
     def paso(self, n=1):
         for _ in range(n):
             q, w = self.q(), self.qd()
             tau = self.kp * (self.objetivo - q) - self.kd * w
-            tmax = self.tau_b * np.clip(1 - np.abs(w) / self.w0, 0.0, 1.0) * self.limite
+            w_motor = self.d.qvel[self.vadr] if len(self.i_juego) else w
+            tmax = self.tau_b * np.clip(1 - np.abs(w_motor) / self.w0, 0.0, 1.0) * self.limite
+            if self.t_prot.any():
+                tmax = self._proteger(tau, tmax)
             self.tau = np.clip(tau, -tmax, tmax)
             total = self.tau
             if self.resorte is not None:

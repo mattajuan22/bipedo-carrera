@@ -37,3 +37,11 @@ def r1_de_lado(lado_apoyo):
         ({f"hombro_pitch_{arriba}": -90}, 0.4),
         ({"hombro_pitch": 0, "hombro_roll": 10, "cadera_pitch": 0, "rodilla": 0}, 0.6),
     ]
+
+
+def espejo(rutina):
+    """La misma rutina hacia el otro lado: cambia izquierda por derecha y el signo de roll y yaw de cadera."""
+    def art(k):
+        return k[:-3] + ("der" if k.endswith("izq") else "izq") if k.endswith(("_izq", "_der")) else k
+    return [({art(k): -v if k.startswith(("cadera_roll", "cadera_yaw", "tobillo_roll")) else v for k, v in pose.items()}, d)
+            for pose, d in rutina]

@@ -1,6 +1,6 @@
 """Graba un video MP4 de una marcha optimizada (vista lateral que sigue al robot).
 
-Uso: MUJOCO_GL=egl python grabar_marcha.py resultados/marcha/opt_K2_P0.json salida.mp4 [plano|adoquin] [semilla]
+Uso: MUJOCO_GL=egl python grabar_marcha.py resultados/marcha/opt_K2_P0.json salida.mp4 [plano|adoquin] [semilla] [carpeta_mallas_cad]
 """
 import os
 import subprocess
@@ -14,7 +14,8 @@ import marcha
 FPS = "33.333"
 
 
-def grabar(ruta_json, salida, suelo="plano", semilla=100, duracion=7.0, ancho=640, alto=360, texto="", extra=None):
+def grabar(ruta_json, salida, suelo="plano", semilla=100, duracion=7.0, ancho=640, alto=360, texto="", extra=None,
+           real=None, mallas=""):
     o = json.load(open(ruta_json))
     estado = {}
 
@@ -39,7 +40,8 @@ def grabar(ruta_json, salida, suelo="plano", semilla=100, duracion=7.0, ancho=64
         estado["ren"].update_scene(rob.d, cam)
         estado["ff"].stdin.write(estado["ren"].render().tobytes())
 
-    res = marcha.correr(o["tipo"], o["params"], pie=o["pie"], suelo=suelo, semilla=semilla, duracion=duracion, al_paso=cb)
+    res = marcha.correr(o["tipo"], o["params"], pie=o["pie"], suelo=suelo, semilla=semilla, duracion=duracion, al_paso=cb,
+                        real=real, mallas=mallas)
     estado["ff"].stdin.close()
     estado["ff"].wait()
     return res
@@ -48,5 +50,9 @@ def grabar(ruta_json, salida, suelo="plano", semilla=100, duracion=7.0, ancho=64
 if __name__ == "__main__":
     suelo = sys.argv[3] if len(sys.argv) > 3 else "plano"
     sem = int(sys.argv[4]) if len(sys.argv) > 4 else 100
-    r = grabar(sys.argv[1], sys.argv[2], suelo, sem)
+    cond = None
+    if len(sys.argv) > 5:       # carpeta con las mallas del CAD: graba con las piezas reales (informe 13)
+        import real
+        cond = real.condiciones(rodilla=json.load(open(sys.argv[1])).get("rodilla") or "STS3215")
+    r = grabar(sys.argv[1], sys.argv[2], suelo, sem, real=cond, mallas=sys.argv[5] if cond else "")
     print({k: v for k, v in r.items() if k != "hist"})

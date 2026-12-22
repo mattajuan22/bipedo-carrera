@@ -14,6 +14,7 @@ import os
 import numpy as np
 import mujoco
 import modelos
+import real as piezas_reales
 import servo
 import terreno
 from cinematica import Pierna, ARTIC_PIERNA
@@ -419,13 +420,18 @@ def _ids_pie(m, lado):
 
 
 def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, empujon=None, registrar=False,
-           specs=None, al_paso=None):
-    """Corre una marcha y devuelve métricas. al_paso(rob, t) se llama en cada paso de control (para grabar)."""
+           specs=None, al_paso=None, real=None, mallas=""):
+    """Corre una marcha y devuelve métricas. al_paso(rob, t) se llama en cada paso de control (para grabar).
+    real: condiciones de las piezas reales (real.condiciones()); None deja el modelo de los informes 09 y 10.
+    mallas: carpeta con las mallas del CAD, solo para dibujar."""
     prm = prm or {}
     es_ado = suelo.startswith("adoquin")
     mp_kw = dict(candidato="R1", pie=pie, suelo="adoquin" if es_ado else suelo)
     if prm.get("torsion_pie"):
         mp_kw["torsion_pie"] = float(prm["torsion_pie"])
+    if real:
+        mp_kw.update(piezas_reales.params_modelo(real), mallas=mallas)
+        specs = specs or piezas_reales.specs(real)
     x_ini = 0.0
     if es_ado:
         ruta, tam = hfield(semilla, suelo)
@@ -436,6 +442,7 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
     if prm.get("mejora_rodilla"):
         mecanismo_rodilla(rob, prm.get("n_rod", 1.4), prm.get("k_res", 0.0), prm.get("q_res", 0.0))
     m, d = rob.m, rob.d
+    rob.recortar = bool(real and real["servos"])
     ctl = Controlador(tipo, {**prm, "sep": mp.sep_cadera}, mp, duracion)
     rng = np.random.default_rng(semilla)
     # pose inicial
@@ -450,6 +457,11 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
     rob.paso(250)
     ids = {l: _ids_pie(m, l) for l in ("izq", "der")}
     n_sub = int(round(DT_CONTROL / m.opt.timestep))
+    sensores = None
+    if real and real["sensores"]:
+        sensores = piezas_reales.Sensores(rob, mp, np.random.default_rng([semilla, 7]), DT_CONTROL, real["retardo"])
+    peso = m.body_subtreemass[1] * G
+    pico, sobre, tau2 = (np.zeros(len(rob.nombres)) for _ in range(3))   # por servo
     t = 0.0
     x0 = d.subtree_com[1][0]
     i_rod = [rob.idx("rodilla_izq"), rob.idx("rodilla_der")]
@@ -477,7 +489,11 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
                     mujoco.mj_contactForce(m, d, k, f)
                     cont[lado] += abs(f[0])
         rumbo = np.arctan2(R[1, 0], R[0, 0])   # en el robot: integrando el giróscopo de la IMU
-        q = ctl.objetivos(t, (roll, pitch, w[0], w[1]), cont, vel=d.qvel[0:2], rumbo=rumbo)
+        if sensores is not None:
+            imu, toca, vel_est, rumbo_est = sensores.medir(rob, roll, pitch, rumbo, w[:2], cont)
+            q = ctl.objetivos(t, imu, toca, vel=vel_est, rumbo=rumbo_est)
+        else:
+            q = ctl.objetivos(t, (roll, pitch, w[0], w[1]), cont, vel=d.qvel[0:2], rumbo=rumbo)
         rob.poner_objetivo(q)
         if empujon is not None and abs(t - empujon[0]) < 0.1:
             d.xfrc_applied[rob.id_torso, :3] = empujon[1]
@@ -486,12 +502,15 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
         for _ in range(n_sub):
             rob.paso()
             a = np.abs(rob.tau)
+            pico = np.maximum(pico, a)
+            sobre += (a > rob.tau_n) * m.opt.timestep
+            tau2 += a * a * m.opt.timestep
             pico_rod = max(pico_rod, a[i_rod].max())
             sobre_nom += np.sum(a[i_rod] > rob.tau_n[i_rod]) * m.opt.timestep / 2
             i2t += np.sum((a[activos] / rob.tau_b[activos]) ** 2) * m.opt.timestep
         t += DT_CONTROL
         for lado in ("izq", "der"):
-            if cont[lado] > 0.5 * 1.88 * G:
+            if cont[lado] > 0.5 * peso:
                 vel = np.zeros(6)
                 mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, id_pie[lado], vel, 0)
                 desliz += np.hypot(vel[3], vel[4]) * DT_CONTROL
@@ -522,4 +541,7 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
                 deriva_y=float(d.subtree_com[1][1]), rumbo_final=float(np.degrees(yaw_osc[-1])),
                 oscil_rumbo=float(np.degrees(np.std(np.diff(yaw_osc)) * 100) if len(yaw_osc) > 2 else 0.0),
                 deslizamiento=float(desliz), frac_vuelo=float(t_aire / max(n_ctl - 300, 1)), pico_rodilla=float(pico_rod), t_rodilla_sobre_nominal=float(sobre_nom), i2t=float(i2t / max(t, 1e-3)),
+                protecciones=int(rob.n_protecciones.sum()), pico_por_servo=dict(zip(rob.nombres, pico.round(3).tolist())),
+                sobre_nominal_por_servo=dict(zip(rob.nombres, (sobre / max(t, 1e-3)).round(3).tolist())),
+                rms_por_servo=dict(zip(rob.nombres, np.sqrt(tau2 / max(t, 1e-3)).round(3).tolist())),
                 hist=hist if registrar else None)

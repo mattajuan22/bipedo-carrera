@@ -1,0 +1,106 @@
+[
+ {
+  "caso": "modelo anterior",
+  "n": 20,
+  "caidas": 1,
+  "v": 0.29075303383269163,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.27681654074425643
+ },
+ {
+  "caso": "solo rodilla sin engranajes ni resorte",
+  "n": 20,
+  "caidas": 2,
+  "v": 0.24936567218970218,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.3652674395693476
+ },
+ {
+  "caso": "solo servo real (4,7 rad/s, protección, recorridos)",
+  "n": 20,
+  "caidas": 3,
+  "v": 0.2828412894023637,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.25826389851384085
+ },
+ {
+  "caso": "solo piernas del CAD y 2,2 kg",
+  "n": 20,
+  "caidas": 6,
+  "v": 0.2704529410962918,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.338015604060429
+ },
+ {
+  "caso": "solo holgura de 0,8°",
+  "n": 20,
+  "caidas": 9,
+  "v": 0.2541947784191096,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.34998388361514154
+ },
+ {
+  "caso": "solo agarre 0,7",
+  "n": 20,
+  "caidas": 4,
+  "v": 0.28039927939226184,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.27922845225940723
+ },
+ {
+  "caso": "solo sensores reales y 20 ms de retardo",
+  "n": 20,
+  "caidas": 8,
+  "v": 0.2691239703481826,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.27693880535710386
+ },
+ {
+  "caso": "+ rodilla sin engranajes ni resorte",
+  "n": 20,
+  "caidas": 2,
+  "v": 0.24936567218970218,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.3652674395693476
+ },
+ {
+  "caso": "+ servo real (4,7 rad/s, protección, recorridos)",
+  "n": 20,
+  "caidas": 5,
+  "v": 0.25359530078867015,
+  "t_mediano": 7.009999999999895,
+  "rodilla": 0.34351616748305663
+ },
+ {
+  "caso": "+ piernas del CAD y 2,2 kg",
+  "n": 20,
+  "caidas": 14,
+  "v": 0.23491401705770376,
+  "t_mediano": 0.5500000000000003,
+  "rodilla": 0.5163403253283293
+ },
+ {
+  "caso": "+ holgura de 0,8°",
+  "n": 20,
+  "caidas": 16,
+  "v": 0.2666924867064082,
+  "t_mediano": 0.5000000000000002,
+  "rodilla": 0.5220685342748511
+ },
+ {
+  "caso": "+ agarre 0,7",
+  "n": 20,
+  "caidas": 17,
+  "v": 0.24022958312347362,
+  "t_mediano": 0.46000000000000024,
+  "rodilla": 0.5217728783091145
+ },
+ {
+  "caso": "+ sensores reales y 20 ms de retardo",
+  "n": 20,
+  "caidas": 20,
+  "v": null,
+  "t_mediano": 0.45000000000000023,
+  "rodilla": 0.5339796947725844
+ }
+]

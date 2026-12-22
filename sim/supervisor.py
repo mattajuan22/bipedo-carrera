@@ -17,24 +17,42 @@ def acomodar(r, segundos=0.6):
     r.limite[:] = 1.0
 
 
-def levantarse(r, max_intentos=3):
+def _boca_abajo(r, semilla):
+    """Rutina final. Con las piezas reales: despliegue lento con equilibrio (afinar_real.py); si no, la afinada."""
+    if L2.REAL:
+        import afinar_real
+        p = {n: v[0] for n, v in afinar_real.PARAMS.items()}
+        return afinar_real.correr(p, r, semilla)
+    return L2.ejecutar(r, rutinas.R1_BOCA_ABAJO_AFINADA)
+
+
+def levantarse(r, max_intentos=3, semilla=0):
     t0 = r.d.time
     registro = []
     for intento in range(max_intentos):
         acomodar(r)
         p = r.postura()
+        if L2.REAL and p in ("erguido", "intermedia"):
+            # quedó recostado sobre algo: encoger las piernas y soltarlas otra vez para que termine de caer
+            L2.ejecutar(r, [(poses.RECOGIDO["R1"], 0.5)], final=False, sostener=0.3)
+            acomodar(r)
+            p = r.postura()
         if p == "de lado":
             _, izq, _ = r.ejes_torso()
             L2.ejecutar(r, rutinas.r1_de_lado("izq" if izq[2] < 0 else "der"), final=False, sostener=0.5)
             acomodar(r)
             p = r.postura()
         if p == "boca arriba":
-            L2.ejecutar(r, rutinas.R1_RODAR_BOCA_ARRIBA, final=False, sostener=0.5)
+            # con las piezas reales, cada reintento rueda hacia el otro lado
+            otro = L2.REAL and intento % 2 == 1
+            L2.ejecutar(r, rutinas.espejo(rutinas.R1_RODAR_BOCA_ARRIBA) if otro else rutinas.R1_RODAR_BOCA_ARRIBA,
+                        final=False, sostener=0.5)
             acomodar(r)
             p = r.postura()
         registro.append(p)
         if p == "boca abajo":
-            m = L2.ejecutar(r, rutinas.R1_BOCA_ABAJO_AFINADA)
+            m = _boca_abajo(r, semilla)
+            r.pico_levantarse = max(getattr(r, "pico_levantarse", 0.0), m["pico_rodilla"])
             if m["exito"]:
                 return {"exito": True, "intentos": intento + 1, "tiempo": round(r.d.time - t0, 1), "registro": registro}
     return {"exito": False, "intentos": max_intentos, "tiempo": round(r.d.time - t0, 1), "registro": registro}
@@ -45,7 +63,7 @@ def caida_y_levantarse(args):
     rng = np.random.default_rng(sd)
     r = L2.nuevo("R1", suelo)
     r.fijar_pose(poses.DE_PIE["R1"])
-    if suelo == "adoquin":
+    if suelo.startswith("adoquin"):
         r.d.qpos[0:2] = rng.uniform(-0.4, 0.4, 2)
         mujoco.mj_forward(r.m, r.d)
         for _ in range(50):
@@ -69,8 +87,9 @@ def caida_y_levantarse(args):
         return {"cayo": False}
     r.limite[:] = 1.0
     caida = r.postura()
-    m = levantarse(r)
-    return {"cayo": True, "caida": caida, **m}
+    m = levantarse(r, semilla=sd)
+    return {"cayo": True, "caida": caida, "pico_rodilla": getattr(r, "pico_levantarse", None),
+            "protecciones": int(r.n_protecciones.sum()), **m}
 
 
 if __name__ == "__main__":

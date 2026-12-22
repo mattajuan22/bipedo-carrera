@@ -16,6 +16,7 @@ from multiprocessing import Pool
 import numpy as np
 import cma
 import marcha
+import real
 
 RANGOS = {
     "comun": dict(ancho=(-0.005, 0.03), z0=(0.22, 0.29), h=(0.008, 0.035), x_off=(-0.02, 0.02), lean=(-5, 12),
@@ -48,6 +49,21 @@ MEJORAS["control_rodilla"] = ({**MEJORAS["control"][0], **MEJORAS["rodilla"][0]}
                               {**MEJORAS["control"][1], **MEJORAS["rodilla"][1]})
 MEJORAS["todo"] = ({**MEJORAS["control"][0], **MEJORAS["estirada"][0], **MEJORAS["rodilla"][0]},
                    {**MEJORAS["control"][1], **MEJORAS["rodilla"][1]})
+# Piezas reales (informe 13): control de equilibrio y de rumbo, servo directo en la rodilla. x_off llega más atrás
+# porque los servos de roll corren el centro de masa hacia atrás.
+MEJORAS["real"] = ({**MEJORAS["control"][0], **dict(x_off=(-0.04, 0.02), k_rumbo=(0.0, 2.0), k_y=(0.0, 4.0))},
+                   dict(mejora_control=1.0, mejora_rumbo=1.0, modo_rumbo="yaw"))
+RODILLA = os.environ.get("RODILLA", "STS3215")
+SEMILLA_CMA = int(os.environ.get("SEMILLA_CMA", "1"))
+
+
+def condiciones_al_azar(suelo, semilla):
+    """En la variante "real" cada episodio cambia un poco el robot, para no ajustar la marcha a un caso exacto."""
+    if VARIANTE != "real":
+        return None
+    rng = np.random.default_rng([semilla, len(suelo)])
+    return real.condiciones(rodilla=RODILLA, agarre=float(rng.uniform(0.5, 0.9)), masa=float(rng.uniform(2.1, 2.3)),
+                            holgura=float(rng.uniform(0.5, 1.0)), bateria_baja=bool(rng.random() < 0.3))
 
 
 def espacio(tipo):
@@ -69,7 +85,7 @@ def a_params(tipo, z):
 
 def a_z(tipo, prm):
     nombres, lim = espacio(tipo)
-    base = {**marcha.DEFECTO[tipo], **dict(k_cp=0.0, k_cpy=0.0, k_t=0.0, k_res=0.0, q_res=0.0), **prm}
+    base = {**marcha.DEFECTO[tipo], **dict(k_cp=0.0, k_cpy=0.0, k_t=0.0, k_res=0.0, q_res=0.0, k_rumbo=1.0, k_y=2.0), **prm}
     return np.array([(base[n] - lo) / (hi - lo) for n, (lo, hi) in zip(nombres, lim)]).clip(0, 1)
 
 
@@ -91,9 +107,11 @@ def _eval(args):
     cs = []
     for suelo, sem in episodios:
         try:
-            res = marcha.correr(tipo, prm, pie=pie, suelo=suelo, semilla=sem, duracion=DURACION)
+            res = marcha.correr(tipo, prm, pie=pie, suelo=suelo, semilla=sem, duracion=DURACION,
+                                real=condiciones_al_azar(suelo, sem))
             cs.append(costo_episodio(tipo, res))
-        except Exception:
+        except Exception as e:
+            print("episodio con error:", repr(e), flush=True)
             cs.append(5.0)
     return float(np.mean(cs))
 
@@ -114,6 +132,9 @@ def optimizar(tipo, pie, gens=40, popsize=16, inicio=None, sigma=0.15, semilla=1
             f = pool.map(_eval, [(tipo, pie, x, ep, V_FIJA) for x in X])
             es.tell(X, f)
             log.append(dict(gen=g, mejor=float(min(f)), media=float(np.mean(f)), seg=round(time.time() - t0, 1)))
+            if os.environ.get("PARCIAL"):     # guarda el mejor punto de cada generación, por si se interrumpe
+                json.dump(dict(tipo=tipo, pie=pie, params=a_params(tipo, es.result.xfavorite), log=log),
+                          open(os.environ["PARCIAL"], "w"))
             print(f"{tipo} {pie} gen {g} mejor {min(f):.3f} media {np.mean(f):.3f} ({time.time()-t0:.0f}s)", flush=True)
     return a_params(tipo, es.result.xfavorite), log
 
@@ -126,7 +147,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 5:
         V_FIJA = float(sys.argv[5])
     os.makedirs(OUT, exist_ok=True)
-    prm, log = optimizar(tipo, pie, gens, inicio=inicio)
+    prm, log = optimizar(tipo, pie, gens, inicio=inicio, semilla=SEMILLA_CMA)
     sufijo = f"_v{int(round(V_FIJA * 100)):02d}" if V_FIJA is not None else ""
     if len(sys.argv) > 6:
         sufijo += sys.argv[6]
@@ -134,7 +155,10 @@ if __name__ == "__main__":
         sufijo += f"_{VARIANTE}"
     if SUELO_ADO != "adoquin":
         sufijo += "_suave"
+    if VARIANTE == "real":
+        sufijo += f"_{RODILLA}"
     sufijo += os.environ.get("SUFIJO", "")
-    json.dump(dict(tipo=tipo, pie=pie, v_fija=V_FIJA, variante=VARIANTE, suelo_adoquin=SUELO_ADO, params=prm, log=log),
+    json.dump(dict(tipo=tipo, pie=pie, v_fija=V_FIJA, variante=VARIANTE, suelo_adoquin=SUELO_ADO, params=prm, log=log,
+                   rodilla=RODILLA if VARIANTE == "real" else None),
               open(f"{OUT}/opt_{tipo}_{pie}{sufijo}.json", "w"), indent=1)
     print(json.dumps(prm))

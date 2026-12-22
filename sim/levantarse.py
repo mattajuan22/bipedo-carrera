@@ -83,9 +83,9 @@ def acostar(r, cand, postura, rng=None, suelo="plano"):
         ang += rng.uniform(-10, 10)
         yaw = rng.uniform(-180, 180)
         r.objetivo += np.deg2rad(rng.uniform(-8, 8, len(r.objetivo)))
-        r.objetivo[:] = np.clip(r.objetivo, np.deg2rad(r.m.jnt_range[1:, 0]), np.deg2rad(r.m.jnt_range[1:, 1]))
+        r.objetivo[:] = np.clip(r.objetivo, r.rango[:, 0], r.rango[:, 1])
         r.d.qpos[r.qadr] = r.objetivo
-        r.d.qpos[0:2] = rng.uniform(-0.4, 0.4, 2) if suelo == "adoquin" else 0
+        r.d.qpos[0:2] = rng.uniform(-0.4, 0.4, 2) if suelo.startswith("adoquin") else 0
     mujoco.mju_euler2Quat(q, np.deg2rad([0, ang, yaw]), "zyx") if False else None
     # rotación: primero pitch (acostar) y luego yaw (rumbo)
     q1 = np.zeros(4); mujoco.mju_axisAngle2Quat(q1, np.array([0, 1.0, 0]), np.deg2rad(ang))

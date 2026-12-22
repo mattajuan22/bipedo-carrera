@@ -1,5 +1,5 @@
 """Graba un video (mp4) de una caída por empujón y el robot levantándose solo.
-Uso: MUJOCO_GL=egl python video.py <plano|adoquin> <semilla> <salida.mp4>"""
+Uso: MUJOCO_GL=egl python video.py <plano|adoquin> <semilla> <salida.mp4> [carpeta_mallas_cad]"""
 import os, sys, subprocess, tempfile
 os.environ.setdefault("MUJOCO_GL", "egl")
 import numpy as np
@@ -10,11 +10,13 @@ import levantarse as L, levantarse2 as L2, supervisor, poses, terreno, servo
 FPS = 30
 
 
-def grabar(suelo, semilla, salida, empuje=30.0):
-    if suelo == "adoquin":
-        terreno.guardar(terreno.generar(semilla=2, lado=1.0), L.HF)
+def grabar(suelo, semilla, salida, empuje=30.0, mallas=""):
+    if mallas:                  # con las piezas reales (informe 13)
+        import real
+        L2.REAL = real.condiciones()
+    L2.preparar_suelos()
     rng = np.random.default_rng(semilla)
-    r = L2.nuevo("R1", suelo)
+    r = L2.nuevo("R1", suelo, mallas=mallas)
     ren = mujoco.Renderer(r.m, 540, 960)
     cam = mujoco.MjvCamera()
     cam.azimuth, cam.elevation, cam.distance = 135, -18, 0.95
@@ -34,14 +36,14 @@ def grabar(suelo, semilla, salida, empuje=30.0):
                 ren.update_scene(self.d, cam)
                 im = Image.fromarray(ren.render())
                 d = ImageDraw.Draw(im)
-                d.text((16, 14), f"Robot R1 - suelo {suelo} - t = {self.d.time:4.1f} s", fill=(255, 255, 255))
+                d.text((16, 14), f"Robot R1 - {suelo.replace(chr(95), chr(32))} - t = {self.d.time:4.1f} s", fill=(255, 255, 255))
                 d.text((16, 32), estado[0], fill=(255, 220, 120))
                 im.save(f"{tmp}/{n[0]:05d}.png")
                 n[0] += 1
 
     servo.Robot.paso = paso
     r.fijar_pose(poses.DE_PIE["R1"])
-    if suelo == "adoquin":
+    if suelo.startswith("adoquin"):
         for _ in range(50):
             r.d.qpos[2] += 0.002
             mujoco.mj_forward(r.m, r.d)
@@ -64,7 +66,7 @@ def grabar(suelo, semilla, salida, empuje=30.0):
     r.limite[:] = 1.0
     caida = r.postura()
     estado[0] = f"Quedo {caida}. Levantandose..."
-    res = supervisor.levantarse(r)
+    res = supervisor.levantarse(r, semilla=semilla)
     estado[0] = "De pie" if res["exito"] else "No logro levantarse"
     r.paso(int(1.5 / r.m.opt.timestep))
     servo.Robot.paso = original
@@ -74,4 +76,4 @@ def grabar(suelo, semilla, salida, empuje=30.0):
 
 
 if __name__ == "__main__":
-    print(grabar(sys.argv[1], int(sys.argv[2]), sys.argv[3]))
+    print(grabar(sys.argv[1], int(sys.argv[2]), sys.argv[3], mallas=sys.argv[4] if len(sys.argv) > 4 else ""))

@@ -12,6 +12,9 @@ Convenciones: x adelante, y izquierda, z arriba. Ángulos positivos:
 Todas las masas y medidas son supuestos de diseño, no medidas. Se reemplazan con las del CAD real.
 """
 from dataclasses import dataclass, field
+import functools
+import json
+import os
 import numpy as np
 
 SERVO_MASA = 0.055      # kg, STS3215 (dato aproximado del fabricante)
@@ -57,6 +60,13 @@ class Params:
     suelo: str = "plano"          # "plano" o "adoquin"
     hfield_archivo: str = ""
     hfield_tam: tuple = (1.0, 1.0, 0.02, 0.01)
+    # --- Piezas reales (informe 13). Con los valores por defecto el modelo es el de los informes 09 y 10 ---
+    pierna: str = "simple"        # "simple" (cápsulas y cajas) o "cad" (masas, inercias, rangos y cascos de cad_pierna.json)
+    holgura: float = 0.0          # juego total de los engranajes de cada servo de la pierna, grados
+    friccion_robot: float = 0.0   # agarre de suela, manos y suelo; 0 = valores de siempre (0,9 y friccion_suelo)
+    masa_total: float = 0.0       # si es > 0, la masa que falta se agrega repartida en el torso
+    masa_tornillos: float = 0.0   # tornillos y cables de cada pierna, repartidos según la masa de cada eslabón
+    mallas: str = ""              # carpeta con las mallas del CAD, solo para dibujar
 
     @property
     def dof_pierna(self):
@@ -201,6 +211,98 @@ def _pierna(p: Params, lado):
     return xml
 
 
+# Eslabón del CAD -> (cuerpo, eje de la articulación)
+_ESLABONES = {"cadera_yaw": ("cadera_yaw", (0, 0, 1)), "cadera_roll": ("cadera_roll", (1, 0, 0)),
+              "cadera_pitch": ("muslo", (0, -1, 0)), "rodilla": ("tibia", (0, 1, 0)),
+              "tobillo_pitch": ("tobillo", (0, 1, 0)), "tobillo_roll": ("pie", (1, 0, 0))}
+
+
+@functools.lru_cache(None)
+def datos_cad():
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cad_pierna.json")))
+
+
+def rango_cad(art, lado):
+    """Recorrido sin choque según el CAD, en grados. En la pierna derecha, yaw y roll van en espejo."""
+    a, b = datos_cad()["rango"][art]
+    return (-b, -a) if lado == "der" and art.endswith(("yaw", "roll")) else (a, b)
+
+
+def _inercial(e, s, factor=1.0):
+    I = np.array(e["inercia"]) * factor
+    c = e["centro"]
+    return (f'<inertial pos="{c[0]:.6f} {s * c[1]:.6f} {c[2]:.6f}" mass="{e["masa"] * factor:.6f}" '
+            f'fullinertia="{I[0, 0]:.4e} {I[1, 1]:.4e} {I[2, 2]:.4e} {s * I[0, 1]:.4e} {I[0, 2]:.4e} {s * I[1, 2]:.4e}"/>')
+
+
+def _sin_dedo(e, masa, x):
+    """Quita del eslabón del pie la masa del dedo, que es un cuerpo aparte (como masa puntual en x)."""
+    m, c, I = e["masa"], np.array(e["centro"]), np.array(e["inercia"])
+    r = np.array(x)
+    c2 = (m * c - masa * r) / (m - masa)
+    punto = lambda k, d: k * (d @ d * np.eye(3) - np.outer(d, d))
+    I2 = I + punto(m, c) - punto(masa, r) - punto(m - masa, c2)
+    return dict(e, masa=m - masa, centro=c2.tolist(), inercia=I2.tolist())
+
+
+def _mallas_cad(p: Params):
+    """Cascos de choque (y mallas para dibujar, si se dan) de las dos piernas."""
+    out = []
+    for lado, s in (("izq", 1), ("der", -1)):
+        for n, e in datos_cad()["eslabones"].items():
+            for pieza, v in e["cascos"].items():
+                vs = " ".join(f"{x} {s * y} {z}" for x, y, z in v)
+                out.append(f'<mesh name="casco_{pieza}_{lado}" vertex="{vs}"/>')
+        if p.mallas:
+            for f in sorted(os.listdir(p.mallas)):
+                out.append(f'<mesh name="ver_{f[:-4]}_{lado}" file="{os.path.join(p.mallas, f)}" scale="0.001 {s * 0.001} 0.001"/>')
+    return "".join(out)
+
+
+def _geoms_cad(p: Params, eslabon, lado):
+    g = [f'<geom name="{pieza}_{lado}" type="mesh" mesh="casco_{pieza}_{lado}" class="{"servo" if "servo" in pieza else "estructura"}"'
+         f'{" group=" + chr(34) + "3" + chr(34) if p.mallas else ""}/>'
+         for pieza in datos_cad()["eslabones"][eslabon]["cascos"]]
+    if p.mallas:
+        for f in sorted(os.listdir(p.mallas)):
+            e, pieza = f[:-4].split(".")
+            if e == eslabon and pieza != "dedo":
+                color = "0.2 0.2 0.22 1" if pieza.startswith("servo") else "0.7 0.7 0.72 1" if pieza.startswith("discos") \
+                    else "0.2 0.5 0.75 1" if pieza == "suela" else "0.95 0.6 0.2 1"
+                g.append(f'<geom type="mesh" mesh="ver_{f[:-4]}_{lado}" contype="0" conaffinity="0" group="1" mass="0" rgba="{color}"/>')
+    return "\n".join(g)
+
+
+def _pierna_cad(p: Params, lado):
+    """Pierna con las piezas del CAD. Mismos nombres de cuerpos y articulaciones que _pierna.
+    La holgura es una segunda articulación sin motor (juego_*), en serie con la del servo y con topes a ±holgura/2."""
+    s = 1 if lado == "izq" else -1
+    d = datos_cad()
+    masa_pierna = sum(e["masa"] for n, e in d["eslabones"].items() if n != "base")
+    factor = 1 + p.masa_tornillos / masa_pierna
+    xml, cierre = "", ""
+    for art, (cuerpo, eje) in _ESLABONES.items():
+        e = d["eslabones"][art]
+        pos = {"cadera_yaw": (0, s * p.sep_cadera, -0.06), "rodilla": (0, 0, -p.muslo),
+               "tobillo_pitch": (0, 0, -p.tibia)}.get(art, (0, 0, 0))
+        a, b = rango_cad(art, lado)
+        ejes = f"{eje[0]} {eje[1]} {eje[2]}"
+        xml += (f'<body name="{cuerpo}_{lado}" pos="{pos[0]} {pos[1]} {pos[2]}">'
+                f'<joint name="{art}_{lado}" axis="{ejes}" range="{a} {b}" class="servo"/>')
+        if p.holgura > 0:
+            xml += (f'<joint name="juego_{art}_{lado}" axis="{ejes}" range="{-p.holgura / 2} {p.holgura / 2}" limited="true" '
+                    f'armature="0.0002" damping="0.002" solreflimit="0.004 1"/>')
+        if art == "tobillo_roll":
+            dedo = 0.010     # kg: dedo impreso más su parte de la suela
+            xml += _inercial(_sin_dedo(e, dedo, (0.060, 0, -0.022)), s, factor)
+            xml += _pie(p, lado) + f'<site name="planta_{lado}" pos="0.015 0 {-p.alto_tobillo}"/>'
+        else:
+            xml += _inercial(e, s, factor)
+        xml += _geoms_cad(p, art, lado)
+        cierre += "</body>"
+    return xml + cierre
+
+
 def _brazo(p: Params, lado):
     s = 1 if lado == "izq" else -1
     n = lado
@@ -251,6 +353,13 @@ def _torso_geoms(p: Params):
     h, w, d = p.torso_alto, p.torso_ancho, p.torso_prof
     zc = 0.025 + h / 2
     g = [f'<geom name="pelvis" type="box" size="0.035 0.065 0.018" pos="0 0 0" mass="{p.masa_pelvis}" class="estructura"/>']
+    if p.pierna == "cad":
+        # bases de las piernas, con el servo de giro de cadera, fijas a la pelvis
+        e = datos_cad()["eslabones"]["base"]
+        c = e["centro"]
+        for s in (-1, 1):
+            g.append(f'<geom type="box" size="0.020 0.020 0.018" pos="{c[0]} {s * (p.sep_cadera + c[1]):.4f} {c[2] - 0.06:.4f}" '
+                     f'mass="{e["masa"]}" contype="0" conaffinity="0" group="2"/>')
     if p.torso == "caja":
         g.append(f'<geom name="carcasa" type="box" size="{d/2} {w/2} {h/2}" pos="0 0 {zc}" mass="{p.masa_carcasa}" class="estructura"/>')
     else:
@@ -271,15 +380,34 @@ def _torso_geoms(p: Params):
 
 
 def generar(p: Params) -> str:
+    if p.masa_total > 0:
+        import mujoco
+        from dataclasses import replace
+        q = replace(p, masa_total=0.0, suelo="plano", mallas="")
+        falta = p.masa_total - mujoco.MjModel.from_xml_string(generar(q)).body_subtreemass[1]
+        p = replace(p, masa_total=0.0, masa_varios=p.masa_varios + float(falta))
+        assert p.masa_varios > 0.02, "masa_total es menor que la suma de las piezas"
+    if p.friccion_robot > 0:
+        f_suelo, f_pie = p.friccion_robot, p.friccion_robot
+        # priority=1: manda la fricción del robot y no la mayor de las dos; el PETG agarra menos que la suela
+        f_estructura = f' friction="{min(p.friccion_robot, 0.5)} 0.005 0.0001" priority="1"'
+        prioridad = ' priority="1"'
+    else:
+        f_suelo, f_pie, f_estructura, prioridad = p.friccion_suelo, 0.9, "", ""
     altura0 = p.muslo + p.tibia + p.alto_tobillo + 0.06 + 0.005
     if p.suelo == "adoquin":
-        asset = (f'<asset><hfield name="adoquin" file="{p.hfield_archivo}" '
-                 f'size="{p.hfield_tam[0]} {p.hfield_tam[1]} {p.hfield_tam[2]} {p.hfield_tam[3]}"/></asset>')
-        suelo = f'<geom name="suelo" type="hfield" hfield="adoquin" contype="1" conaffinity="2" friction="{p.friccion_suelo} 0.01 0.001"/>'
+        asset = (f'<hfield name="adoquin" file="{p.hfield_archivo}" '
+                 f'size="{p.hfield_tam[0]} {p.hfield_tam[1]} {p.hfield_tam[2]} {p.hfield_tam[3]}"/>')
+        suelo = f'<geom name="suelo" type="hfield" hfield="adoquin" contype="1" conaffinity="2" friction="{f_suelo} 0.01 0.001"/>'
     else:
         asset = ""
-        suelo = f'<geom name="suelo" type="plane" size="5 5 0.1" contype="1" conaffinity="2" friction="{p.friccion_suelo} 0.01 0.001"/>'
-    extremidades = _pierna(p, "izq") + _pierna(p, "der")
+        suelo = f'<geom name="suelo" type="plane" size="5 5 0.1" contype="1" conaffinity="2" friction="{f_suelo} 0.01 0.001"/>'
+    if p.pierna == "cad":
+        asset += _mallas_cad(p)
+        extremidades = _pierna_cad(p, "izq") + _pierna_cad(p, "der")
+    else:
+        extremidades = _pierna(p, "izq") + _pierna(p, "der")
+    asset = f"<asset>{asset}</asset>" if asset else ""
     if p.candidato in ("R1", "R2"):
         extremidades += _brazo(p, "izq") + _brazo(p, "der")
     else:
@@ -291,10 +419,10 @@ def generar(p: Params) -> str:
   <default>
     <default class="servo">
       <joint armature="0.01" damping="0.05" frictionloss="0.05" limited="true"/>
-      <geom contype="2" conaffinity="1" rgba="0.15 0.15 0.15 1"/>
+      <geom contype="2" conaffinity="1" rgba="0.15 0.15 0.15 1"{f_estructura}/>
     </default>
-    <default class="estructura"><geom contype="2" conaffinity="1" rgba="0.9 0.5 0.1 1"/></default>
-    <default class="pie"><geom contype="2" conaffinity="1" rgba="0.2 0.6 0.9 1" {'condim="4" ' if p.torsion_pie > 0 else ''}friction="0.9 {p.torsion_pie if p.torsion_pie > 0 else 0.01} 0.001" solref="0.008 1"/></default>
+    <default class="estructura"><geom contype="2" conaffinity="1" rgba="0.9 0.5 0.1 1"{f_estructura}/></default>
+    <default class="pie"><geom contype="2" conaffinity="1" rgba="0.2 0.6 0.9 1" {'condim="4" ' if p.torsion_pie > 0 else ''}friction="{f_pie} {p.torsion_pie if p.torsion_pie > 0 else 0.01} 0.001" solref="0.008 1"{prioridad}/></default>
   </default>
   {asset}
   <worldbody>
@@ -340,6 +468,14 @@ def asignar_choques(m, internos=True):
                 grupo = (4 if nombre.endswith("izq") else 8) if i == 0 else (16 if nombre.endswith("izq") else 32)
         m.geom_contype[g] = grupo
         m.geom_conaffinity[g] = 1 | ((todos & ~grupo) if internos else 0)
+    # MuJoCo descarta parejas de cuerpos con estas máscaras, que calcula al compilar. Sin actualizarlas, los choques
+    # entre partes del robot no ocurren (así estuvieron todas las simulaciones hasta el informe 12).
+    import numpy as np
+    for b in range(m.nbody):
+        gs = np.flatnonzero(m.geom_bodyid == b)
+        m.body_contype[b] = int(np.bitwise_or.reduce(m.geom_contype[gs])) if len(gs) else 0
+        m.body_conaffinity[b] = int(np.bitwise_or.reduce(m.geom_conaffinity[gs])) if len(gs) else 0
+
 
 if __name__ == "__main__":
     import mujoco

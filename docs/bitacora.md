@@ -4,6 +4,9 @@ La más reciente primero. "Hipótesis" significa que se confirma o descarta con 
 
 | Fecha | Decisión o hito | Razón |
 | --- | --- | --- |
+| 2026-12-22 | Primera pierna imprimible de R1 en `cad/`: 9 piezas, 6 servos STS3215 y unos 465 g sin la base | Mismos ejes y largos que la simulación; ver `cad/README.md` |
+| 2026-12-22 | Los servos de roll de cadera y tobillo van 45 mm detrás del eje de pitch | En la simulación se solapaban; así los ejes se siguen cruzando y vale la misma cinemática |
+| 2026-12-22 | Hipótesis: PETG con 4 paredes y 40 % de relleno aguanta el par máximo del servo con margen de 2 | Estimado por elementos finitos; falta imprimir y probar, y no cubre caídas |
 | 2026-12-18 | R1 se levanta en simulación: 40/40 en plano y 34/40 en adoquín, desde caídas reales, con hasta 3 intentos | Ruta mesa → V invertida → desplegar; boca arriba rueda a boca abajo |
 | 2026-12-18 | Requisito de diseño: flexión de cadera de 140° | Con 120° el éxito boca abajo cae de 25/30 a 11/30 |
 | 2026-12-18 | R3 (sin brazos) descartado | Queda de lado en el 45 % de las caídas; Danna coincidió en que sin brazos es más difícil |

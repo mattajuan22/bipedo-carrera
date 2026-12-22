@@ -4,6 +4,9 @@ La más reciente primero. "Hipótesis" significa que se confirma o descarta con 
 
 | Fecha | Decisión o hito | Razón |
 | --- | --- | --- |
+| 2026-12-22 | Con las piezas reales R1 camina a 0,22 m/s (2 caídas de 30) y se levanta 37/40 en adoquín suave, sin cambiar la pierna del CAD | Informe 13; la rutina de levantarse anterior fallaba con el pie curvo |
+| 2026-12-22 | Rodilla con STS3215 directo; el STS3250 no se compra por ahora | En simulación no redujo las caídas |
+| 2026-12-22 | Corregido: los choques entre partes del robot no estaban activos en ninguna simulación anterior | Máscaras por cuerpo de MuJoCo; los resultados anteriores casi no cambian |
 | 2026-12-22 | Primera pierna imprimible de R1 en `cad/`: 9 piezas, 6 servos STS3215 y unos 465 g sin la base | Mismos ejes y largos que la simulación; ver `cad/README.md` |
 | 2026-12-22 | Los servos de roll de cadera y tobillo van 45 mm detrás del eje de pitch | En la simulación se solapaban; así los ejes se siguen cruzando y vale la misma cinemática |
 | 2026-12-22 | Hipótesis: PETG con 4 paredes y 40 % de relleno aguanta el par máximo del servo con margen de 2 | Estimado por elementos finitos; falta imprimir y probar, y no cubre caídas |

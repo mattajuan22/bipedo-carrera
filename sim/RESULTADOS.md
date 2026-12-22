@@ -64,6 +64,9 @@ Hallazgos:
 
 # Segunda ronda (18 dic 2026): R1 se levanta
 
+> Corrección del 22 dic 2026: los choques internos **no** estaban activos en esta ronda por un error, ya corregido.
+> Además, estas rutinas fallan con el pie curvo P2. Resultados vigentes en `docs/investigacion/13-simulacion-con-piezas-reales.md`.
+
 Cambios al modelo: **choques internos activos** (brazos, piernas y torso ya no se atraviesan) y flexión de cadera
 como parámetro de diseño. R3 quedó descartado por la prueba de caídas (45 % de caídas de lado sin brazos).
 

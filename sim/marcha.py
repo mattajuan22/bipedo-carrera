@@ -21,6 +21,7 @@ from cinematica import Pierna, ARTIC_PIERNA
 
 DT_CONTROL = 0.01   # 100 Hz
 G = 9.81
+PESO_SOBRE_PIERNA = 1.75 * G   # N: robot de 2,2 kg menos la pierna que lo sostiene, para compensar el peso (k_peso)
 
 # Parámetros por defecto (punto de partida para CMA-ES). Unidades: m, s, grados.
 DEFECTO = {
@@ -134,6 +135,7 @@ class Controlador:
         # equilibrio y espera del contacto al final del vuelo.
         self.cp = (0.0, 0.0)
         self.vel_f = np.zeros(2)
+        self.x_trim = 0.0       # corrección lenta del apoyo adelante/atrás para sostener la velocidad pedida (k_vi)
         self.espera = 0.0
         self.bajar = {"izq": 0.0, "der": 0.0}
         self.dz_apoyo = {"izq": 0.0, "der": 0.0}
@@ -201,7 +203,7 @@ class Controlador:
                 z = -p["z0"] + p["h"] * np.sin(np.pi * s) ** 2 - self.bajar[lado]
                 apoyo = False
             y -= p["A_y"] * np.sin(2 * np.pi * (self.fase + p["fase_y"]))
-            out[lado] = (np.array([x + p["x_off"], y, z]), apoyo, u)
+            out[lado] = (np.array([x + p["x_off"] + self.x_trim, y, z]), apoyo, u)
         return out
 
     def _pies_k1(self, t):
@@ -267,6 +269,10 @@ class Controlador:
         vel: velocidad horizontal del torso (m/s, marco del mundo), solo para mejora_control.
         Devuelve dict nombre_articulación -> grados."""
         p = self.p
+        if p.get("t_pred"):
+            # compensar el atraso: suponer que el torso siguió girando t_pred segundos a la velocidad medida
+            roll, pitch, wr, wp = imu
+            imu = (roll + p["t_pred"] * wr, pitch + p["t_pred"] * wp, wr, wp)
         ritmo, sostener = 1.0, False
         if self.tipo in CICLICAS and p.get("mejora_control"):
             if vel is not None:
@@ -274,6 +280,8 @@ class Controlador:
                 self.vel_f = (1 - a) * self.vel_f + a * np.asarray(vel, float)
             raiz = np.sqrt(0.22 / G)              # altura aproximada del centro de masa
             self.cp = ((self.vel_f[0] - self.v_cmd(t)) * raiz, self.vel_f[1] * raiz)
+            if p.get("k_vi"):
+                self.x_trim = float(np.clip(self.x_trim + p["k_vi"] * (self.vel_f[0] - self.v_cmd(t)) * DT_CONTROL, -0.02, 0.02))
             err = np.hypot(*self.cp)
             ritmo = 1.0 + p.get("k_t", 0.0) * min(err / 0.03, 1.0)
             # esperar el contacto: si el pie en vuelo llega al final sin tocar, se baja hasta 12 mm
@@ -321,6 +329,14 @@ class Controlador:
                 roll_pie += p["k_roll"] * roll + p["k_gr"] * wr
             ang = self.piernas[lado].ik_planta(pr, yaw=-psi + giro[lado], pitch_pie=pitch_pie, roll_pie=roll_pie)
             ang[1] += p["k_hr"] * roll * (1 if apoyo else 0)
+            if p.get("k_peso") and self.tipo in CICLICAS:
+                # compensar el peso: el servo cede par/kp bajo carga, así que la orden se adelanta esa cantidad
+                r = p["r"]
+                s = u / (1 - r) if apoyo else 0.0
+                parte = np.clip(min(s, 1 - s) / 0.12, 0, 1) if apoyo else 0.0
+                arriba = np.array([-np.sin(pitch), np.cos(pitch) * np.sin(roll), np.cos(pitch) * np.cos(roll)])
+                par = piezas_reales.par_apoyo(self.piernas[lado], ang, parte * PESO_SOBRE_PIERNA, arriba)
+                ang = ang + p["k_peso"] * par / servo.STS3215.kp
             for n, v in zip(ARTIC_PIERNA, ang):
                 q[f"{n}_{lado}"] = np.degrees(v)
         # brazos
@@ -443,6 +459,10 @@ def correr(tipo, prm=None, pie="P0", suelo="plano", semilla=0, duracion=8.0, emp
         mecanismo_rodilla(rob, prm.get("n_rod", 1.4), prm.get("k_res", 0.0), prm.get("q_res", 0.0))
     m, d = rob.m, rob.d
     rob.recortar = bool(real and real["servos"])
+    if real:
+        piezas_reales.ajustar_servos(rob, real)
+        if prm.get("kd_servo"):          # ganancia D del servo, que se puede configurar
+            rob.kd[~rob.pasiva] = prm["kd_servo"]
     ctl = Controlador(tipo, {**prm, "sep": mp.sep_cadera}, mp, duracion)
     rng = np.random.default_rng(semilla)
     # pose inicial

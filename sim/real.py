@@ -18,6 +18,8 @@ REAL = dict(
     servos=True,           # 4,7 rad/s, protección por sobrecarga y órdenes recortadas al recorrido
     rodilla="STS3215",     # o "STS3250"
     bateria_baja=False,    # 4,2 rad/s y 11 % menos par
+    amortiguacion=0.05,    # N·m·s/rad propia del servo; el freno por la velocidad del motor va en la ganancia kd
+    inercia=0.01,          # kg·m2 del rotor vista a la salida; supuesto, se mide con la pierna de prueba
     sensores=True,         # IMU con error, velocidad estimada con las piernas y retardo
     retardo=2,             # pasos de control (10 ms) entre medir y mover
 )
@@ -56,6 +58,12 @@ def specs(c):
     return {"rodilla": rodilla, "": general}
 
 
+def ajustar_servos(rob, c):
+    """Fricción viscosa e inercia propias del servo, que en el MJCF son iguales para todas las articulaciones."""
+    rob.m.dof_damping[rob.vadr[~rob.pasiva]] = c["amortiguacion"]
+    rob.m.dof_armature[rob.vadr[~rob.pasiva]] = c["inercia"]
+
+
 def _rx(a):
     c, s = np.cos(a), np.sin(a)
     return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
@@ -76,6 +84,24 @@ def planta(pierna: Pierna, q):
     y, r, p, k, tp, tr = q
     pie = np.array([0, 0, -pierna.b]) + _ry(tp) @ (_rx(tr) @ pierna.planta)
     return pierna.cadera + _rz(y) @ _rx(r) @ _ry(-p) @ (np.array([0, 0, -pierna.a]) + _ry(k) @ pie)
+
+
+def par_apoyo(pierna: Pierna, q, fuerza, arriba, x_cop=0.0):
+    """Par que hace cada servo de la pierna para sostener `fuerza` (N) sobre la planta. `arriba`: vertical en el marco
+    del torso. x_cop: punto de apoyo por delante del centro de la planta (m). Sin el peso de la propia pierna."""
+    y, r, p, k, tp, tr = q
+    R1 = _rz(y)
+    R2 = R1 @ _rx(r)
+    R3 = R2 @ _ry(-p)
+    rod = pierna.cadera + R3 @ np.array([0, 0, -pierna.a])
+    R4 = R3 @ _ry(k)
+    tob = rod + R4 @ np.array([0, 0, -pierna.b])
+    R5 = R4 @ _ry(tp)
+    pie = tob + R5 @ _rx(tr) @ (pierna.planta + np.array([x_cop, 0, 0]))
+    F = fuerza * np.asarray(arriba)
+    ejes = (np.array([0, 0, 1.0]), R1[:, 0], -R2[:, 1], R3[:, 1], R4[:, 1], R5[:, 0])
+    origenes = (pierna.cadera, pierna.cadera, pierna.cadera, rod, tob, tob)
+    return np.array([-e @ np.cross(pie - o, F) for e, o in zip(ejes, origenes)])
 
 
 class Sensores:

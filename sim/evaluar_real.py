@@ -16,6 +16,8 @@ CASOS = [   # (nombre, suelo, condiciones)
     ("batería baja", "adoquin_suave", dict(bateria_baja=True)),
     ("2,3 kg", "adoquin_suave", dict(masa=2.3)),
     ("rodilla STS3250", "adoquin_suave", dict(rodilla="STS3250")),
+    ("atraso de 10 ms", "adoquin_suave", dict(retardo=1)),
+    ("rotor con 2,8 veces más inercia", "adoquin_suave", dict(inercia=0.028)),   # caso pesimista, supuesto
     ("adoquín brusco", "adoquin", {}),
     ("plano", "plano", {}),
 ]

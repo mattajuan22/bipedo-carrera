@@ -7,12 +7,12 @@
   "tiempo_mediano": 10.7,
   "por_postura": {
    "de lado": [
-    18,
-    18
+    15,
+    15
    ],
    "boca arriba": [
-    16,
-    16
+    19,
+    19
    ],
    "boca abajo": [
     6,
@@ -21,11 +21,11 @@
   },
   "pico_rodilla": [
    1.54,
-   2.19
+   1.69
   ],
   "choque_piernas_N": [
    0.0,
-   0.0
+   26.551323145853914
   ],
   "protecciones": 0,
   "corridas": [
@@ -45,7 +45,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.15,
+    "pico_rodilla": 1.52,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -53,12 +53,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 20.609914740818766
    },
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.72,
+    "pico_rodilla": 1.68,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -96,12 +96,51 @@
    },
    {
     "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.55,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.55,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 4.813691143491295
+   },
+   {
+    "cayo": true,
     "caida": "de lado",
     "pico_rodilla": 1.54,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
     "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.53,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
     "registro": [
      "boca abajo"
     ],
@@ -122,45 +161,6 @@
    },
    {
     "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.54,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.53,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.55,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
     "caida": "boca arriba",
     "pico_rodilla": 1.54,
     "protecciones": 0,
@@ -188,7 +188,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.53,
+    "pico_rodilla": 1.52,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -214,7 +214,7 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.67,
+    "pico_rodilla": 1.59,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -226,12 +226,12 @@
    },
    {
     "cayo": true,
-    "caida": "de lado",
+    "caida": "boca arriba",
     "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
-    "tiempo": 13.4,
+    "tiempo": 10.7,
     "registro": [
      "boca abajo"
     ],
@@ -279,7 +279,7 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.63,
+    "pico_rodilla": 1.69,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -300,7 +300,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 7.213127756554733
    },
    {
     "cayo": true,
@@ -318,7 +318,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 2.19,
+    "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -344,7 +344,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -396,7 +396,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 1.53,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -461,7 +461,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.53,
+    "pico_rodilla": 1.52,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -495,7 +495,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 26.551323145853914
    },
    {
     "cayo": true,
@@ -539,7 +539,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.75,
+    "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -555,16 +555,16 @@
   "caso": "adoquín suave",
   "n": 40,
   "exitos": 37,
-  "al_primer_intento": 30,
+  "al_primer_intento": 33,
   "tiempo_mediano": 10.7,
   "por_postura": {
    "boca arriba": [
-    25,
-    26
+    27,
+    29
    ],
    "de lado": [
-    6,
-    8
+    4,
+    5
    ],
    "boca abajo": [
     6,
@@ -572,19 +572,19 @@
    ]
   },
   "pico_rodilla": [
-   1.66,
-   2.71
+   1.62,
+   2.78
   ],
   "choque_piernas_N": [
    0.0,
-   0.0
+   103.48569493269238
   ],
   "protecciones": 0,
   "corridas": [
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.63,
+    "pico_rodilla": 1.65,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -592,18 +592,17 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 0.9756921949787348
    },
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.64,
+    "pico_rodilla": 1.53,
     "protecciones": 0,
     "exito": true,
-    "intentos": 2,
-    "tiempo": 20.2,
+    "intentos": 1,
+    "tiempo": 13.4,
     "registro": [
-     "boca abajo",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -624,7 +623,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 2.71,
+    "pico_rodilla": 2.75,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
@@ -639,11 +638,785 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.6,
+    "pico_rodilla": 1.51,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
     "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.92,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.44,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.55,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.41,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.33,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 19.7,
+    "registro": [
+     "boca arriba",
+     "boca abajo",
+     "de lado"
+    ],
+    "choque_piernas_N": 12.917610025646873
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.78,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 3,
+    "tiempo": 24.3,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.68,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.84,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.63,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.82,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.62,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.45,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 15.2,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.87,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 3.9134362919865806
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.51,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 1.8999421865038288
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.56,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.55,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.58,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.6,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 1.330530121175453
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.68,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 13.6,
+    "registro": [
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.75,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.53,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": null,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 9.8,
+    "registro": [
+     "boca arriba",
+     "intermedia",
+     "erguido"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.35,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 10.669056447596201
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.6,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.91,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.52,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.2634016778955472
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.63,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 13.756662111921452
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.59,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 17.5,
+    "registro": [
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.7,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.73,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 2.74,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.88,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.58,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.41,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.7,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 103.48569493269238
+   }
+  ]
+ },
+ {
+  "caso": "adoquín brusco",
+  "n": 40,
+  "exitos": 33,
+  "al_primer_intento": 19,
+  "tiempo_mediano": 13.4,
+  "por_postura": {
+   "boca arriba": [
+    24,
+    29
+   ],
+   "de lado": [
+    3,
+    5
+   ],
+   "boca abajo": [
+    6,
+    6
+   ]
+  },
+  "pico_rodilla": [
+   1.755,
+   2.85
+  ],
+  "choque_piernas_N": [
+   0.0,
+   17.384308255653977
+  ],
+  "protecciones": 0,
+  "corridas": [
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.16,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 3,
+    "tiempo": 24.3,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.03,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 21.2,
+    "registro": [
+     "boca abajo",
+     "intermedia",
+     "intermedia"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.95,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 1.2742486435177107
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 2.35,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 27.0,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.69,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.65,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 3,
+    "tiempo": 24.3,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 8.914665826157224
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.41,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 15.2,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 2.7617605270114782
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 2.03,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.22,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.847417183694284
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.57,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.23,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 24.3,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.8938330440711576
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.85,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 19.5,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "intermedia"
+    ],
+    "choque_piernas_N": 0.06005323544075179
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.61,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 15.2,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.63,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.38,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.47,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 24.3,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.38,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 15.2,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 2.5759797737438825
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.78,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.65,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 15.2,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 5.92998157055086
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.57,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
     "registro": [
      "boca abajo"
     ],
@@ -665,7 +1438,22 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.79,
+    "pico_rodilla": 1.47,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 3,
+    "tiempo": 24.3,
+    "registro": [
+     "boca abajo",
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.81,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -678,12 +1466,14 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.55,
+    "pico_rodilla": 2.42,
     "protecciones": 0,
     "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
+    "intentos": 3,
+    "tiempo": 20.4,
     "registro": [
+     "boca abajo",
+     "boca abajo",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -691,91 +1481,14 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.0,
+    "pico_rodilla": 2.14,
     "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 24.3,
     "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.68,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.61,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.68,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.46,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.63,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.82,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
+     "boca abajo",
+     "boca abajo",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -796,160 +1509,14 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.5,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.71,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.56,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.56,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.44,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.95,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.59,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.68,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 13.6,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.82,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.69,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": null,
+    "pico_rodilla": 0.7,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
-    "tiempo": 11.1,
+    "tiempo": 13.3,
     "registro": [
      "boca arriba",
-     "intermedia",
-     "erguido"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.55,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
+     "erguido",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -957,64 +1524,13 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.6,
+    "pico_rodilla": 2.68,
     "protecciones": 0,
     "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "intentos": 3,
+    "tiempo": 24.3,
     "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.72,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.61,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.55,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 2.05,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
+     "boca abajo",
      "boca abajo",
      "boca abajo"
     ],
@@ -1035,194 +1551,8 @@
    },
    {
     "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.9,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 2.29,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.88,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": null,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 9.9,
-    "registro": [
-     "de lado",
-     "de lado",
-     "de lado"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.84,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.77,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   }
-  ]
- },
- {
-  "caso": "adoquín brusco",
-  "n": 40,
-  "exitos": 32,
-  "al_primer_intento": 24,
-  "tiempo_mediano": 10.7,
-  "por_postura": {
-   "boca arriba": [
-    24,
-    28
-   ],
-   "de lado": [
-    3,
-    6
-   ],
-   "boca abajo": [
-    5,
-    6
-   ]
-  },
-  "pico_rodilla": [
-   1.665,
-   2.9
-  ],
-  "choque_piernas_N": [
-   0.0,
-   0.0
-  ],
-  "protecciones": 0,
-  "corridas": [
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 2.48,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 3,
-    "tiempo": 24.3,
-    "registro": [
-     "boca abajo",
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": null,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 17.7,
-    "registro": [
-     "intermedia",
-     "intermedia",
-     "intermedia"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.61,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 2.9,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 27.0,
-    "registro": [
-     "boca abajo",
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 2.09,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 27.0,
-    "registro": [
-     "boca abajo",
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.44,
+    "pico_rodilla": 1.99,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -1230,39 +1560,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 3.846540690965673
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.38,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 2.03,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.97,
+    "pico_rodilla": 1.81,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
@@ -1271,584 +1574,41 @@
      "boca abajo",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 17.384308255653977
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.55,
+    "pico_rodilla": 2.65,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
-    "tiempo": 15.2,
+    "tiempo": 17.5,
     "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.88,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 24.3,
-    "registro": [
-     "boca abajo",
      "boca abajo",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 1.8350639651418124
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.72,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 19.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo",
-     "intermedia"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 2.27,
     "protecciones": 0,
     "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "intentos": 3,
+    "tiempo": 28.2,
     "registro": [
+     "boca abajo",
+     "boca abajo",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 5.746722114984592
    },
    {
     "cayo": true,
-    "caida": "boca abajo",
+    "caida": "boca arriba",
     "pico_rodilla": 1.63,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.38,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.75,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.64,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.59,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.67,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 24.7,
-    "registro": [
-     "de lado",
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.57,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.53,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.58,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.58,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 2.42,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 20.4,
-    "registro": [
-     "boca abajo",
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.66,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.69,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": null,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 12.4,
-    "registro": [
-     "de lado",
-     "de lado",
-     "erguido"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 2.06,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 3,
-    "tiempo": 24.3,
-    "registro": [
-     "boca abajo",
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.64,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.93,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.64,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 2.45,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.62,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.78,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.31,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 2.02,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.74,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.53,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.78,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.8,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   }
-  ]
- },
- {
-  "caso": "agarre 0,5",
-  "n": 40,
-  "exitos": 38,
-  "al_primer_intento": 29,
-  "tiempo_mediano": 10.7,
-  "por_postura": {
-   "boca arriba": [
-    27,
-    28
-   ],
-   "de lado": [
-    5,
-    6
-   ],
-   "boca abajo": [
-    6,
-    6
-   ]
-  },
-  "pico_rodilla": [
-   1.7,
-   2.91
-  ],
-  "choque_piernas_N": [
-   0.0,
-   0.0
-  ],
-  "protecciones": 0,
-  "corridas": [
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.65,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.88,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.74,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.68,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.9,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.58,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.64,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 23.9,
-    "registro": [
-     "boca abajo",
-     "de lado",
-     "de lado"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.43,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.9,
-    "registro": [
-     "de lado",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.69,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.75,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.77,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -1873,6 +1633,251 @@
    },
    {
     "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.86,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 13.6,
+    "registro": [
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.6,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.9,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 17.5,
+    "registro": [
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.61,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 7.4461794654747955
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.75,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   }
+  ]
+ },
+ {
+  "caso": "agarre 0,5",
+  "n": 40,
+  "exitos": 38,
+  "al_primer_intento": 34,
+  "tiempo_mediano": 10.7,
+  "por_postura": {
+   "boca arriba": [
+    28,
+    30
+   ],
+   "de lado": [
+    4,
+    4
+   ],
+   "boca abajo": [
+    6,
+    6
+   ]
+  },
+  "pico_rodilla": [
+   1.725,
+   2.91
+  ],
+  "choque_piernas_N": [
+   0.0,
+   51.876370446045506
+  ],
+  "protecciones": 0,
+  "corridas": [
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.64,
+    "protecciones": 0,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 20.8,
+    "registro": [
+     "boca abajo",
+     "de lado",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.69,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.82,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.73,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 17.9,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "de lado",
+    "pico_rodilla": 1.55,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 13.4,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.56,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.93,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.69,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.58,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.48,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 9.959149438639317
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.0,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 6.999839566778215
+   },
+   {
+    "cayo": true,
     "caida": "boca arriba",
     "pico_rodilla": 1.53,
     "protecciones": 0,
@@ -1887,7 +1892,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.59,
+    "pico_rodilla": 1.69,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -1895,7 +1900,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 51.876370446045506
    },
    {
     "cayo": true,
@@ -1913,7 +1918,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.7,
+    "pico_rodilla": 1.48,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -1921,26 +1926,25 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 1.6341271214570823
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.65,
+    "pico_rodilla": 1.75,
     "protecciones": 0,
     "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
+    "intentos": 1,
+    "tiempo": 10.7,
     "registro": [
-     "boca abajo",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 11.626703217690155
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.84,
+    "pico_rodilla": 1.87,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
@@ -1954,7 +1958,7 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 1.7,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -1962,21 +1966,21 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 3.0175903462888956
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.44,
+    "pico_rodilla": 1.76,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
-    "tiempo": 17.9,
+    "tiempo": 15.2,
     "registro": [
-     "de lado",
+     "boca arriba",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 4.433608084917029
    },
    {
     "cayo": true,
@@ -1994,7 +1998,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.78,
+    "pico_rodilla": 1.6,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2007,7 +2011,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.24,
+    "pico_rodilla": 1.42,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2020,7 +2024,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.88,
+    "pico_rodilla": 1.59,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2046,14 +2050,12 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.82,
+    "pico_rodilla": 2.06,
     "protecciones": 0,
     "exito": true,
-    "intentos": 3,
-    "tiempo": 19.7,
+    "intentos": 1,
+    "tiempo": 10.7,
     "registro": [
-     "boca arriba",
-     "boca arriba",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -2061,13 +2063,12 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.5,
+    "pico_rodilla": 1.79,
     "protecciones": 0,
     "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
+    "intentos": 1,
+    "tiempo": 10.7,
     "registro": [
-     "boca arriba",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -2075,22 +2076,22 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 0.85,
+    "pico_rodilla": 0.81,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
-    "tiempo": 17.4,
+    "tiempo": 14.6,
     "registro": [
-     "boca arriba",
-     "intermedia",
-     "boca abajo"
+     "de lado",
+     "boca abajo",
+     "intermedia"
     ],
     "choque_piernas_N": 0.0
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.04,
+    "pico_rodilla": 1.74,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2116,21 +2117,8 @@
    },
    {
     "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.9,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 13.4,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.5,
+    "pico_rodilla": 1.76,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2143,7 +2131,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.68,
+    "pico_rodilla": 1.75,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2156,7 +2144,20 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.96,
+    "pico_rodilla": 1.67,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 2.512205070885183
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.14,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2182,7 +2183,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.69,
+    "pico_rodilla": 1.78,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2190,12 +2191,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 1.1880921458846976
    },
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.72,
+    "pico_rodilla": 1.96,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2221,21 +2222,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.41,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 15.2,
-    "registro": [
-     "boca arriba",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.78,
+    "pico_rodilla": 1.72,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2248,7 +2235,20 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.7,
+    "pico_rodilla": 1.49,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.63,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2264,16 +2264,16 @@
   "caso": "agarre 0,9",
   "n": 40,
   "exitos": 37,
-  "al_primer_intento": 26,
+  "al_primer_intento": 31,
   "tiempo_mediano": 10.7,
   "por_postura": {
    "boca arriba": [
-    23,
-    26
+    27,
+    29
    ],
    "de lado": [
-    8,
-    8
+    4,
+    5
    ],
    "boca abajo": [
     6,
@@ -2281,19 +2281,19 @@
    ]
   },
   "pico_rodilla": [
-   1.795,
-   2.83
+   1.6150000000000002,
+   2.87
   ],
   "choque_piernas_N": [
    0.0,
-   0.0
+   48.97408089931062
   ],
   "protecciones": 0,
   "corridas": [
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.55,
+    "pico_rodilla": 1.96,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2301,12 +2301,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 48.97408089931062
    },
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 2.01,
+    "pico_rodilla": 1.75,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2332,21 +2332,22 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 2.68,
+    "pico_rodilla": 2.87,
     "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 20.2,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 25.1,
     "registro": [
+     "de lado",
      "boca abajo",
-     "boca abajo"
+     "boca arriba"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 3.1269331852584927
    },
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.76,
+    "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2359,7 +2360,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.94,
+    "pico_rodilla": 1.49,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2372,15 +2373,15 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.38,
+    "pico_rodilla": 2.1,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
-    "tiempo": 26.1,
+    "tiempo": 24.3,
     "registro": [
      "boca abajo",
      "boca abajo",
-     "de lado"
+     "boca abajo"
     ],
     "choque_piernas_N": 0.0
    },
@@ -2400,13 +2401,12 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.8,
+    "pico_rodilla": 1.94,
     "protecciones": 0,
     "exito": true,
-    "intentos": 2,
-    "tiempo": 17.9,
+    "intentos": 1,
+    "tiempo": 10.7,
     "registro": [
-     "de lado",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -2414,7 +2414,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.86,
+    "pico_rodilla": 1.44,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
@@ -2423,12 +2423,12 @@
      "boca arriba",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 43.435632087328344
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.9,
+    "pico_rodilla": 1.85,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2454,7 +2454,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.74,
+    "pico_rodilla": 1.46,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2506,7 +2506,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.09,
+    "pico_rodilla": 1.75,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
@@ -2520,7 +2520,7 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.58,
+    "pico_rodilla": 1.75,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2533,16 +2533,16 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 2.01,
+    "pico_rodilla": 1.69,
     "protecciones": 0,
     "exito": true,
     "intentos": 2,
-    "tiempo": 15.2,
+    "tiempo": 17.9,
     "registro": [
-     "boca arriba",
+     "de lado",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 6.201841645352436
    },
    {
     "cayo": true,
@@ -2560,7 +2560,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.41,
+    "pico_rodilla": 1.6,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2573,7 +2573,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.61,
+    "pico_rodilla": 1.65,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2612,8 +2612,8 @@
    },
    {
     "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.88,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.61,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2626,7 +2626,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.71,
+    "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2639,11 +2639,11 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 0.85,
+    "pico_rodilla": 0.9,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
-    "tiempo": 18.1,
+    "tiempo": 20.8,
     "registro": [
      "de lado",
      "boca abajo",
@@ -2654,7 +2654,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.89,
+    "pico_rodilla": 1.55,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2676,6 +2676,196 @@
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.71,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 3.766390354033275
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.4,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.67,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.15858607792221577
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.62,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.58,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 15.2,
+    "registro": [
+     "boca arriba",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.64,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 2,
+    "tiempo": 17.5,
+    "registro": [
+     "boca abajo",
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 2.3,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca abajo",
+    "pico_rodilla": 1.6,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 6.8,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.54,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 2.12,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.42,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 0.0
+   }
+  ]
+ },
+ {
+  "caso": "batería baja",
+  "n": 40,
+  "exitos": 37,
+  "al_primer_intento": 33,
+  "tiempo_mediano": 10.7,
+  "por_postura": {
+   "boca arriba": [
+    25,
+    28
+   ],
+   "de lado": [
+    6,
+    6
+   ],
+   "boca abajo": [
+    6,
+    6
+   ]
+  },
+  "pico_rodilla": [
+   1.58,
+   2.45
+  ],
+  "choque_piernas_N": [
+   0.0,
+   89.2977248595497
+  ],
+  "protecciones": 0,
+  "corridas": [
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.6,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 39.36513309013683
    },
    {
     "cayo": true,
@@ -2701,209 +2891,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.79,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.62,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.82,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 3,
-    "tiempo": 22.4,
-    "registro": [
-     "boca arriba",
-     "de lado",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.71,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 2.83,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca abajo",
-    "pico_rodilla": 1.6,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 6.8,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 0.9769484035312342
    },
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 2.2,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 20.2,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.94,
-    "protecciones": 0,
-    "exito": false,
-    "intentos": 3,
-    "tiempo": 19.7,
-    "registro": [
-     "boca abajo",
-     "boca arriba",
-     "de lado"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.98,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 17.5,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   }
-  ]
- },
- {
-  "caso": "batería baja",
-  "n": 40,
-  "exitos": 38,
-  "al_primer_intento": 36,
-  "tiempo_mediano": 10.7,
-  "por_postura": {
-   "boca arriba": [
-    25,
-    27
-   ],
-   "de lado": [
-    7,
-    7
-   ],
-   "boca abajo": [
-    6,
-    6
-   ]
-  },
-  "pico_rodilla": [
-   1.505,
-   2.28
-  ],
-  "choque_piernas_N": [
-   0.0,
-   0.0
-  ],
-  "protecciones": 0,
-  "corridas": [
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.78,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 2.28,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 2,
-    "tiempo": 20.2,
-    "registro": [
-     "boca abajo",
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.58,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.68,
+    "pico_rodilla": 1.42,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2916,7 +2909,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.04,
+    "pico_rodilla": 1.26,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2929,7 +2922,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.65,
+    "pico_rodilla": 1.72,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2937,17 +2930,18 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 1.9513018314392423
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.22,
+    "pico_rodilla": 1.61,
     "protecciones": 0,
     "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "intentos": 2,
+    "tiempo": 17.5,
     "registro": [
+     "boca abajo",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -2968,7 +2962,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.63,
+    "pico_rodilla": 1.58,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2981,7 +2975,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.4,
+    "pico_rodilla": 1.39,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -2989,12 +2983,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 13.543614577658698
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.47,
+    "pico_rodilla": 1.5,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3002,7 +2996,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 2.135714986739017
    },
    {
     "cayo": true,
@@ -3020,7 +3014,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.56,
+    "pico_rodilla": 1.48,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3028,7 +3022,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 5.994893471380287
    },
    {
     "cayo": true,
@@ -3054,12 +3048,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 4.934108902542663
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 1.62,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3067,7 +3061,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 15.247320376778179
    },
    {
     "cayo": true,
@@ -3086,7 +3080,7 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 1.49,
+    "pico_rodilla": 1.84,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3099,15 +3093,16 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.97,
+    "pico_rodilla": 1.74,
     "protecciones": 0,
     "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "intentos": 2,
+    "tiempo": 17.5,
     "registro": [
+     "boca abajo",
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 6.728647256221339
    },
    {
     "cayo": true,
@@ -3125,7 +3120,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 1.59,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3138,7 +3133,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.42,
+    "pico_rodilla": 1.41,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3151,7 +3146,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.54,
+    "pico_rodilla": 1.35,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3176,8 +3171,8 @@
    },
    {
     "cayo": true,
-    "caida": "de lado",
-    "pico_rodilla": 1.46,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.48,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3185,17 +3180,18 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 42.75361262889947
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.63,
+    "pico_rodilla": 1.99,
     "protecciones": 0,
     "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "intentos": 2,
+    "tiempo": 17.5,
     "registro": [
+     "boca abajo",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -3203,27 +3199,29 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 0.88,
+    "pico_rodilla": null,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
-    "tiempo": 21.3,
+    "tiempo": 11.2,
     "registro": [
      "erguido",
      "erguido",
-     "boca abajo"
+     "intermedia"
     ],
     "choque_piernas_N": 0.0
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.57,
+    "pico_rodilla": 2.45,
     "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
+    "exito": false,
+    "intentos": 3,
+    "tiempo": 28.2,
     "registro": [
+     "boca abajo",
+     "boca abajo",
      "boca abajo"
     ],
     "choque_piernas_N": 0.0
@@ -3244,7 +3242,7 @@
    {
     "cayo": true,
     "caida": "de lado",
-    "pico_rodilla": 1.5,
+    "pico_rodilla": 1.89,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3252,12 +3250,12 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 2.135967056832243
    },
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.45,
+    "pico_rodilla": 1.58,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3265,7 +3263,7 @@
     "registro": [
      "boca abajo"
     ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 4.563072295003627
    },
    {
     "cayo": true,
@@ -3296,7 +3294,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.38,
+    "pico_rodilla": 1.11,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3309,7 +3307,7 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.42,
+    "pico_rodilla": 1.59,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3322,7 +3320,7 @@
    {
     "cayo": true,
     "caida": "boca abajo",
-    "pico_rodilla": 2.28,
+    "pico_rodilla": 1.95,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3348,7 +3346,20 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.71,
+    "pico_rodilla": 2.16,
+    "protecciones": 0,
+    "exito": true,
+    "intentos": 1,
+    "tiempo": 10.7,
+    "registro": [
+     "boca abajo"
+    ],
+    "choque_piernas_N": 89.2977248595497
+   },
+   {
+    "cayo": true,
+    "caida": "boca arriba",
+    "pico_rodilla": 1.28,
     "protecciones": 0,
     "exito": true,
     "intentos": 1,
@@ -3361,30 +3372,17 @@
    {
     "cayo": true,
     "caida": "boca arriba",
-    "pico_rodilla": 1.46,
+    "pico_rodilla": 1.58,
     "protecciones": 0,
     "exito": false,
     "intentos": 3,
-    "tiempo": 19.7,
+    "tiempo": 18.5,
     "registro": [
-     "boca arriba",
      "boca abajo",
-     "intermedia"
+     "de lado",
+     "de lado"
     ],
-    "choque_piernas_N": 0.0
-   },
-   {
-    "cayo": true,
-    "caida": "boca arriba",
-    "pico_rodilla": 1.4,
-    "protecciones": 0,
-    "exito": true,
-    "intentos": 1,
-    "tiempo": 10.7,
-    "registro": [
-     "boca abajo"
-    ],
-    "choque_piernas_N": 0.0
+    "choque_piernas_N": 60.13021155072585
    }
   ]
  }

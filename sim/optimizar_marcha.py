@@ -51,8 +51,11 @@ MEJORAS["todo"] = ({**MEJORAS["control"][0], **MEJORAS["estirada"][0], **MEJORAS
                    {**MEJORAS["control"][1], **MEJORAS["rodilla"][1]})
 # Piezas reales (informe 13): control de equilibrio y de rumbo, servo directo en la rodilla. x_off llega más atrás
 # porque los servos de roll corren el centro de masa hacia atrás.
-MEJORAS["real"] = ({**MEJORAS["control"][0], **dict(x_off=(-0.04, 0.02), k_rumbo=(0.0, 2.0), k_y=(0.0, 4.0))},
-                   dict(mejora_control=1.0, mejora_rumbo=1.0, modo_rumbo="yaw"))
+MEJORAS["real"] = ({**MEJORAS["control"][0], **dict(x_off=(-0.04, 0.02), k_rumbo=(0.0, 2.0), k_y=(0.0, 4.0),
+                                               kd_servo=(0.3, 1.5), k_peso=(0.0, 1.0), t_pred=(0.0, 0.04))},
+                   dict(mejora_control=1.0, mejora_rumbo=1.0, modo_rumbo="yaw", k_t=0.0))
+FIJOS_REAL = ("psi", "codo", "k_acc", "k_t")     # casi no influyen: se quedan en el valor de partida
+SIGMA = float(os.environ.get("SIGMA", "0.15"))
 RODILLA = os.environ.get("RODILLA", "STS3215")
 SEMILLA_CMA = int(os.environ.get("SEMILLA_CMA", "1"))
 
@@ -63,14 +66,21 @@ def condiciones_al_azar(suelo, semilla):
         return None
     rng = np.random.default_rng([semilla, len(suelo)])
     return real.condiciones(rodilla=RODILLA, agarre=float(rng.uniform(0.5, 0.9)), masa=float(rng.uniform(2.1, 2.3)),
-                            holgura=float(rng.uniform(0.5, 1.0)), bateria_baja=bool(rng.random() < 0.3))
+                            holgura=float(rng.uniform(0.5, 1.0)), bateria_baja=bool(rng.random() < 0.3),
+                            retardo=int(rng.integers(1, 3)))
 
 
 def espacio(tipo):
     r = {**RANGOS["comun"], **RANGOS[tipo], **MEJORAS[VARIANTE][0]}
     if V_FIJA is not None:
         r.pop("v", None)
+    if VARIANTE == "real":
+        for k in FIJOS_REAL:
+            r.pop(k, None)
     return list(r), np.array([r[k] for k in r], float)
+
+
+FIJADOS = {}     # valores de FIJOS_REAL tomados del json de partida
 
 
 def a_params(tipo, z):
@@ -80,12 +90,15 @@ def a_params(tipo, z):
     if V_FIJA is not None:
         prm["v"] = V_FIJA
     prm.update(MEJORAS[VARIANTE][1])
+    if VARIANTE == "real":
+        prm.update({k: FIJADOS[k] for k in FIJOS_REAL if k in FIJADOS})
     return prm
 
 
 def a_z(tipo, prm):
     nombres, lim = espacio(tipo)
-    base = {**marcha.DEFECTO[tipo], **dict(k_cp=0.0, k_cpy=0.0, k_t=0.0, k_res=0.0, q_res=0.0, k_rumbo=1.0, k_y=2.0), **prm}
+    base = {**marcha.DEFECTO[tipo], **dict(k_cp=0.0, k_cpy=0.0, k_t=0.0, k_res=0.0, q_res=0.0, k_rumbo=1.0, k_y=2.0,
+                                          kd_servo=0.8, k_peso=0.0, t_pred=0.0), **prm}
     return np.array([(base[n] - lo) / (hi - lo) for n, (lo, hi) in zip(nombres, lim)]).clip(0, 1)
 
 
@@ -119,8 +132,10 @@ def _eval(args):
 def optimizar(tipo, pie, gens=40, popsize=16, inicio=None, sigma=0.15, semilla=1):
     for s in SEMILLAS_ENTRENO:
         marcha.hfield(s, SUELO_ADO)
+    FIJADOS.update({k: v for k, v in (inicio or {}).items() if k in FIJOS_REAL})
     z0 = a_z(tipo, inicio or {})
-    es = cma.CMAEvolutionStrategy(z0, sigma, {"bounds": [0, 1], "popsize": popsize, "verbose": -9, "seed": semilla})
+    es = cma.CMAEvolutionStrategy(z0, sigma, {"bounds": [0, 1], "popsize": popsize, "verbose": -9, "seed": semilla,
+                                              "CMA_diagonal": 15 if VARIANTE == "real" else 0})
     log = []
     t0 = time.time()
     with Pool(4) as pool:
@@ -147,7 +162,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 5:
         V_FIJA = float(sys.argv[5])
     os.makedirs(OUT, exist_ok=True)
-    prm, log = optimizar(tipo, pie, gens, inicio=inicio, semilla=SEMILLA_CMA)
+    prm, log = optimizar(tipo, pie, gens, inicio=inicio, semilla=SEMILLA_CMA, sigma=SIGMA)
     sufijo = f"_v{int(round(V_FIJA * 100)):02d}" if V_FIJA is not None else ""
     if len(sys.argv) > 6:
         sufijo += sys.argv[6]

@@ -1,4 +1,4 @@
-"""Exporta la pierna: python exportar.py [carpeta]   (por defecto cad/salida)
+"""Exporta la pierna: python exportar.py [carpeta]   (por defecto cad/export)
 
   stl/        piezas de la pierna izquierda y su espejo derecho, ya giradas para imprimir
   step/       piezas izquierdas en su marco, y pierna_izquierda.step con los servos

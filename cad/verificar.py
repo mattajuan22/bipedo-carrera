@@ -5,6 +5,7 @@ poses_simuladas.csv: posturas de las dos piernas sacadas de la marcha K4 + P2 co
 levantarse. En la pierna derecha, yaw y roll ya tienen el signo de su espejo.
 """
 import csv
+import os
 import itertools
 import json
 import math
@@ -95,7 +96,7 @@ def _pose(fila):
 
 def leer_poses():
     filas = []
-    for r in csv.DictReader(open("poses_simuladas.csv")):
+    for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "poses_simuladas.csv"))):
         filas.append((r["origen"], *({j: float(r[f"{l}_{j}"]) for j in E.ARTIC} for l in ("izq", "der"))))
     return filas
 
